@@ -20,7 +20,9 @@ VRObjectsAuthoring is checking that the references to the VR Objects listed abov
 DeviceToLoadAuthoring is checking which headset is connected, and load the requested SDK on Start. 
 Once those two scripts are done, we fire a new event (OnSetupVRReady), set VRSF_Component.SetupVRIsReady to true, and destroy the SetupVR Object as it's not needed anymore.
 You can check if the setup is done using those lines of code : 
-`private void Awake() 
+
+`
+private void Awake() 
 {
 OnSetupVRReady.Listeners += YourCallbackMethod;
 }
