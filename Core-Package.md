@@ -1,9 +1,11 @@
-The core package of the framework is technically the only one you need to use all other features and packages. It contains some basic stuff like an event handler for the controllers inputs, a Raycast system, helper to generate Haptic on your controllers, or a fading effect. You can find here a description of all those features, and how to use them.
+The core package is the only one you need to use this framework. It contains some basic VR features, like an event handler for the controllers inputs, a Raycast system, a helper to generate Haptic on your controllers, and a fading effect. You can find in this page a description of all those features, and how to use them.
 
 # SetupVR and Friends
 ## What is that ?
-SetupVR is the base GameObject you're going to need to use VR with VRSF. You can dd it to your scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
+SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
+
 It contains 2 scripts, the DeviceToLoadAuthoring and the VRObjectsAuthoring. Those scripts are the one setting up everything for you to use VR, by fetching the currently connected device and providing static variables. 
+
 The SetupVR Object is Destroyed on Start, once the setup is completely done and the CameraRig object is unparented. 
 SetupVR contains a few children, each one following the current VR setup for all SDKs : 
 * _CameraRig_: The PlayArea of the user (called Guardian with Oculus). This is the object you need to move in the Scene if you want the user to change position or rotation. You can get a reference to this object by doing VRSF_Components.CameraRig once VRSF is Setup.
@@ -17,24 +19,28 @@ Just place it in your scene and everything will be setup automatically. If you w
 
 ## How it works 
 VRObjectsAuthoring is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
+
 DeviceToLoadAuthoring is checking which headset is connected, and load the requested SDK on Start. 
 Once those two scripts are done, we fire a new event (OnSetupVRReady), set VRSF_Component.SetupVRIsReady to true, and destroy the SetupVR Object as it's not needed anymore.
+
 You can check if the setup is done using those lines of code : 
 
 ```c#
 private void Awake() 
 {
-OnSetupVRReady.Listeners += YourCallbackMethod;
+    // Registration of your callback 
+    OnSetupVRReady.Listeners += YourCallbackMethod;
 }
 
 private void OnDestroy() 
 {
-OnSetupVRReady.Listeners -= YourCallbackMethod;
+    // Unregistration of your callback, can be done in the callback itself technically
+    OnSetupVRReady.Listeners -= YourCallbackMethod;
 }
 
 private void YourCallbackMethod(OnSetupVRReady _) 
 {
-// your code here
+    // your code here
 }
 ```
 
