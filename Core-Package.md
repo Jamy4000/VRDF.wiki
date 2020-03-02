@@ -21,7 +21,7 @@ DeviceToLoadAuthoring is checking which headset is connected, and load the reque
 Once those two scripts are done, we fire a new event (OnSetupVRReady), set VRSF_Component.SetupVRIsReady to true, and destroy the SetupVR Object as it's not needed anymore.
 You can check if the setup is done using those lines of code : 
 
-`
+```c#
 private void Awake() 
 {
 OnSetupVRReady.Listeners += YourCallbackMethod;
@@ -36,7 +36,7 @@ private void YourCallbackMethod(OnSetupVRReady _)
 {
 // your code here
 }
-`
+```
 
 # User Input: Controllers Button Action Choser (CBRA)
 ## What is that ?
