@@ -4,10 +4,11 @@ This page is dedicated to the setup of the package in your project. Please be su
 - **Oculus Desktop** : App provided by Oculus to use the Oculus Rift or Rift S. Just download and follow [the setup form here](https://www.oculus.com/rift/setup/).
 - **SteamVR** : Just download [Steam](https://store.steampowered.com/about/), and look for [SteamVR](https://store.steampowered.com/app/250820/SteamVR/) on the Steam Store.
 - **WMR Support for SteamVR** : If you want to use WMR Headset. Just look for [the support on the Steam Store](https://store.steampowered.com/app/719950/Windows_Mixed_Reality_for_SteamVR/).
+- **Android Studio** : To use one of the Android Headset (Go, Quest, GearVR, Focus, ...). I always use [this article](https://medium.com/inborn-experience/how-to-build-an-app-for-the-oculus-go-from-start-to-finish-with-unity-cb72d931ddae) to be sure I'm not forgetting any component to make the Android Headsets work, just do what's written in the 4th point of the article. If you want to be able to use adb commands everywhere with Windows, don't forget to add the path to the adb.exe in your PATH Variable of your Environments Variables.
 
 
 # Requirements
-For Unity, you need to download the latest **2019.3 version or later**, as it's required to be able to use the new Unity DOTS.
+For Unity, you need to download Unity **2019.3 or later**, as it's required to be able to use the new Unity DOTS packages.
 
 ## Main Packages
 To use this Framework, you gonna need the following stuffs :
@@ -36,7 +37,6 @@ To use the multiplayer features, please follow [the HOW TO list](https://github.
 
 # Basic Setup
 
-## Manual Setup
 1. Create a new Empty project using Unity 2019.3.x
 2. Import the different packages and setup the stuffs listed above
 4. Import the VRSF_DOTS_Core package
