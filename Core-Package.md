@@ -8,14 +8,14 @@ It contains 2 scripts, the DeviceToLoadAuthoring and the VRObjectsAuthoring. Tho
 
 The SetupVR Object is Destroyed on Start, once the setup is completely done and the CameraRig object is unparented. 
 SetupVR contains a few children, each one following the current VR setup for all SDKs : 
-* _CameraRig_: The PlayArea of the user (called Guardian with Oculus). This is the object you need to move in the Scene if you want the user to change position or rotation. You can get a reference to this object by doing VRSF_Components.CameraRig once VRSF is Setup.
-* _FloorOffset_: The difference between the floor Y position and the user's head. This is set to 1.8(meter), but you can adjust it depending on the Height of your players. You can get a reference to this object by doing VRSF_Components.FloorOffset once VRSF is Setup.
-* _LeftController_: The object tracking the left controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing VRSF_Components.LeftController once VRSF is Setup.
-* _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing VRSF_Components.LeftController once VRSF is Setup.
-* _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing VRSF_Components.VRCamera once VRSF is Setup.
+* _CameraRig_: The PlayArea of the user (called Guardian with Oculus). This is the object you need to move in the Scene if you want the user to change position or rotation. You can get a reference to this object by doing **VRSF_Components.CameraRig** once VRSF is Setup.
+* _FloorOffset_: The difference between the floor Y position and the user's head. This is set to 1.8(meter), but you can adjust it depending on the Height of your players. You can get a reference to this object by doing **VRSF_Components.FloorOffset** once VRSF is Setup.
+* _LeftController_: The object tracking the left controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.LeftController** once VRSF is Setup.
+* _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.RightController** once VRSF is Setup.
+* _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.VRCamera** once VRSF is Setup.
 
 ## How to use 
-Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a UI compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters of the DeviceToLoadAuthoring.
+Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a World UI placed under the LeftController object compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters of the DeviceToLoadAuthoring.
 
 ## How it works 
 VRObjectsAuthoring is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
