@@ -4,7 +4,7 @@ The core package is the only one you need to use this framework. It contains som
 ## What is that ?
 SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
 
-It contains 2 scripts, the DeviceToLoadAuthoring and the VRObjectsAuthoring. Those scripts are the one setting up everything for you to use VR, by fetching the currently connected device and providing static variables. 
+It contains 2 scripts, the [DeviceToLoadAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs)and the [VRObjectsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs). Those scripts are the one setting up everything for you to use VR, by fetching the currently connected device and providing static variables. 
 
 The SetupVR Object is Destroyed on Start, once the setup is completely done and the CameraRig object is unparented. 
 SetupVR contains a few children, each one following the current VR setup for all SDKs : 
@@ -18,10 +18,10 @@ SetupVR contains a few children, each one following the current VR setup for all
 Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a World UI placed under the LeftController object compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters of the DeviceToLoadAuthoring.
 
 ## How it works 
-VRObjectsAuthoring is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
+[VRObjectsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs) is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
 
-DeviceToLoadAuthoring is checking which headset is connected, and load the requested SDK on Start. 
-Once those two scripts are done, we fire a new event (OnSetupVRReady), set VRSF_Component.SetupVRIsReady to true, and destroy the SetupVR Object as it's not needed anymore.
+[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs) is checking which headset is connected, and load the requested SDK on Start. 
+Once those two scripts are done, we fire a new event (**OnSetupVRReady**), set **VRSF_Component.SetupVRIsReady** to true, and destroy the SetupVR Object as it's not needed anymore.
 
 You can check if the setup is done using those lines of code : 
 
@@ -43,6 +43,9 @@ private void YourCallbackMethod(OnSetupVRReady _)
     // your code here
 }
 ```
+
+## Utils
+You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Static_Class/VRSF_Components.cs) for some helpful methods, like how to set the user's position by moving the CameraRig using the VRCamera's position offset.
 
 # User Input: Controllers Button Action Choser (CBRA)
 ## What is that ?
