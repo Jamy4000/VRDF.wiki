@@ -2,8 +2,39 @@ The core package of the framework is technically the only one you need to use al
 
 # SetupVR and Friends
 ## What is that ?
+SetupVR is the base GameObject you're going to need to use VR with VRSF. You can dd it to your scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
+It contains 2 scripts, the DeviceToLoadAuthoring and the VRObjectsAuthoring. Those scripts are the one setting up everything for you to use VR, by fetching the currently connected device and providing static variables. 
+The SetupVR Object is Destroyed on Start, once the setup is completely done and the CameraRig object is unparented. 
+SetupVR contains a few children, each one following the current VR setup for all SDKs : 
+* _CameraRig_: The PlayArea of the user (called Guardian with Oculus). This is the object you need to move in the Scene if you want the user to change position or rotation. You can get a reference to this object by doing VRSF_Components.CameraRig once VRSF is Setup.
+* _FloorOffset_: The difference between the floor Y position and the user's head. This is set to 1.8(meter), but you can adjust it depending on the Height of your players. You can get a reference to this object by doing VRSF_Components.FloorOffset once VRSF is Setup.
+* _LeftController_: The object tracking the left controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing VRSF_Components.LeftController once VRSF is Setup.
+* _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing VRSF_Components.LeftController once VRSF is Setup.
+* _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing VRSF_Components.VRCamera once VRSF is Setup.
+
 ## How to use 
+Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a UI compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters of the DeviceToLoadAuthoring.
+
 ## How it works 
+VRObjectsAuthoring is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
+DeviceToLoadAuthoring is checking which headset is connected, and load the requested SDK on Start. 
+Once those two scripts are done, we fire a new event (OnSetupVRReady), set VRSF_Component.SetupVRIsReady to true, and destroy the SetupVR Object as it's not needed anymore.
+You can check if the setup is done using those lines of code : 
+`private void Awake() 
+{
+OnSetupVRReady.Listeners += YourCallbackMethod;
+}
+
+private void OnDestroy() 
+{
+OnSetupVRReady.Listeners -= YourCallbackMethod;
+}
+
+private void YourCallbackMethod(OnSetupVRReady _) 
+{
+// your code here
+}
+`
 
 # User Input: Controllers Button Action Choser (CBRA)
 ## What is that ?
