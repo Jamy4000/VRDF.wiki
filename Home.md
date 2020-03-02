@@ -1,4 +1,4 @@
-# Welcome to the Virtual Reality Scriptable Framework wiki !
+# Welcome to the Virtual Reality Scriptable Framework for DOTS wiki !
 This repository is a Virtual Reality Framework using the Unity Input Manager for Inputs and Interaction, an Event System as seen in [Quill18 video](https://www.youtube.com/watch?v=04wXkgfd9V8) and the DOTS workflow from Unity3D. It aims to ease the use of Virtual Reality in a project, and to have a lightweight tool for that, while being cross-platform and integrating some basic features used often in VR. The DOTS part is simply to play around with this new code workflow, as we don't really have huge performances hit in the framework (except for the Curve teleporter calculations maybe). 
 
 
