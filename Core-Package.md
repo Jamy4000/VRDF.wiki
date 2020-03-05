@@ -43,6 +43,12 @@ private void Awake()
 {
     // Registration of your callback 
     OnSetupVRReady.Listeners += YourCallbackMethod;
+
+    /* If you are not sure that SetupVR will already be setup when you add your listener (meaning that your method won't be called)
+     * You can use this Method. It check if SetupVR is already setup, and if so, it raise your method. 
+     * If not, it register your listener as intended.
+    */
+    // OnSetupVRReady.RegisterSetupVRResponse(YourCallbackMethod);
 }
 
 private void OnDestroy() 
@@ -99,8 +105,23 @@ The IsClicking/IsTouching Systems and StopTouching/StopClicking Systems work exa
 
 # Controllers Model
 ## What is that ?
+This feature help you instantiate a specific mesh for each controller based on the Hand provided in the Inspector. You can yourself set specific meshes and position/rotation offset depending on the VR Device loaded, all you need to do is modify the ControllersMeshLister VRControllers list in the Inspector.
+
+![Add Controller to Hierarchy](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Wiki_Resources/CorePackage/Controllers/RightControllerExample.png)
+
+
 ## How to use 
+Right Click in your Hierarchy > VRSF > Controllers > Right / Left Controllers depending on the Hand you want to set. 
+
+![Add Controller to Hierarchy](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Wiki_Resources/CorePackage/Controllers/AddControllerToHierarchy.png)
+
+If you want to parent the generated prefab to the same parent as the newly generated ControllerModel prefab, just set the Hand in the ControllersMeshAuthoring to None. If you let it at Right or Left Hand, it will use the Right / Left Hand placed under CameraRig/FloorOffset as parent.
+
 ## How it works 
+We simply wait for VRSF to be done with its setup, and generate the mesh based on the detected VR device. It is then parented to the Hand corresponding to the one chosen in the ControllersMeshAuthoring script.
+
+Once done, we either destroy the script ControllersMeshAuthoring or the gameObject based on the "_destroyOnSetup" variable.
+
 
 
 # Fading Effect
