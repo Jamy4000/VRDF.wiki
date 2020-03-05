@@ -3,8 +3,14 @@ The core package is the only one you need to use this framework. It contains som
 # SetupVR and Friends
 ## What is that ?
 SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
+![Add SetupVR](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/AddSetupVRToScene.png)
 
-It contains 2 scripts, the [DeviceToLoadAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs)and the [VRObjectsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs). Those scripts are the one setting up everything for you to use VR, by fetching the currently connected device and providing static variables. 
+It contains 4 scripts:
+* _[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs)_: Fetch the current connected device and setup everything in static variables ([VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Static_Class/VRSF_Components.cs)). When done, raise the event OnSetupVRReady.
+* _[VRObjectsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs)_: Assign the scene's references of the VR Objects (CameraRig, Controllers, VRCamera, FloorOffset) to [VRSF_Components'](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Static_Class/VRSF_Components.cs) variables.
+* _[SimulatorMovementsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SimulatorMovements/Authoring/SimulatorMovementsAuthoring.cs)_: Create the entity to move the user in the scene with arrows or WASD when using the simulator. If the user use a VR Device, this script is destroyed without creating any entity.
+* _[SimulatorRotationAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SimulatorMovements/Authoring/SimulatorRotationAuthoring.cs)_: Create the entity to rotate the user in the scene with the Right Click when using the simulator. If the user use a VR Device, this script is destroyed without creating any entity.
+
 
 The SetupVR Object is Destroyed on Start, once the setup is completely done and the CameraRig object is unparented. 
 SetupVR contains a few children, each one following the current VR setup for all SDKs : 
@@ -13,15 +19,17 @@ SetupVR contains a few children, each one following the current VR setup for all
 * _LeftController_: The object tracking the left controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.LeftController** once VRSF is Setup.
 * _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.RightController** once VRSF is Setup.
 * _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.VRCamera** once VRSF is Setup.
+![SetupVR and Friends](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
+
 
 ## How to use 
-Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a World UI placed under the LeftController object compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters of the DeviceToLoadAuthoring.
+Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a World UI placed under the LeftController object compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters in DeviceToLoadAuthoring.
 
 ## How it works 
 [VRObjectsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs) is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
 
 [DeviceToLoadAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs) is checking which headset is connected, and load the requested SDK on Start. 
-Once those two scripts are done, we fire a new event (**OnSetupVRReady**), set **VRSF_Component.SetupVRIsReady** to true, and destroy the SetupVR Object as it's not needed anymore.
+Once those two scripts are done, we fire a new event (**OnSetupVRReady**), set **VRSF_Component.SetupVRIsReady** to true, and destroy the SetupVR Object as it's not needed anymore (CameraRig is put at the root of the scene once the setup is done).
 
 You can check if the setup is done using those lines of code : 
 
@@ -47,35 +55,58 @@ private void YourCallbackMethod(OnSetupVRReady _)
 ## Utils
 You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Static_Class/VRSF_Components.cs) for some helpful methods, like how to set the user's position by moving the CameraRig using the VRCamera's position offset.
 
-# User Input: Controllers Button Action Choser (CBRA)
+
+# User Input: [Controllers Button Action Choser (CBRA)](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Components/ControllersButtonResponseAssigner.cs)
+
 ## What is that ?
+The CBRA component help you setup Event Listeners to a user clicking on one of the Controller's button. It's using a mix of MonoBehaviour for Authoring, ECS to check for inputs, and UnityEvents to let you link a method to a user's input. 
+
 ## How to use 
+All you need to do is place a CBRA Component in your scene (Hierarchy > Right Click > VRSF > Utils > Add CBRA Object) and setup the required parameters in the VRInteractionsAuthoring script. 
+![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/VRInteractionAuthoringExample.png)
+Once you're done, no error should be shown in the VRInteractionsAuthoring Inspector, and you can now setup the responses. 
+To do that, look at the bottom part of the CBRA Component, and check the box "Display UnityEvents for Click/Touch Events". 
+You should now see all the UnityEvents you asked for in the inspector.
+![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/CBRA_Events.png)
+
+**WARNING**: The CBRA Object WILL BE DESTROYED WHEN SETUP. Be sure to place nothing as children of this object, and to put the script containing the response to the UnityEvents on another GameObject.
+ 
 ## How it works 
+The CBRA Systems are build on top of [the VRSF Input System](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Inputs). We create a new Entity containing the BaseInputComponent, a CBRA Tag and a ControllersInteractionType to activate and use the Input Systems. On top of that, we add all of the UnityEvents Responses to [DelegateHolder Dictionaries](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Static_Class/CBRADelegatesHolder.cs), so all system can get them at any moment and raise them when necessary.
+When the Input Systems notice an activity from the User, it adds a StartTouchingComponent or StartClickingComponent to the entity (depending on the interaction type specified in the VRInteractionsAuthoring). 
+The CBRAStartClickingSystem / CBRAStartTouchingSystem are then activated, as an entity is matching their filter. They check which entities match the type of interaction using the Interaction Component they have (Full list here), and check as well if the corresponding Action Dictionary in CBRADelegatesHolder has this entity as key. If so, it means there's at least one Listener to this interaction, so we raise the event. 
+The IsClicking/IsTouching Systems and StopTouching/StopClicking Systems work exactly the same, except that IsClicking/IsTouching Systems are running as long as the entity's component BaseInputCapture has its corresponding bool (IsClicking/IsTouching) set at true.
+
 
 # Controllers Model
 ## What is that ?
 ## How to use 
 ## How it works 
 
+
 # Fading Effect
 ## What is that ?
 ## How to use 
 ## How it works 
+
 
 # Haptic
 ## What is that ?
 ## How to use 
 ## How it works 
 
+
 # Raycasting
 ## What is that ?
 ## How to use 
 ## How it works 
 
+
 # Laser Pointer
 ## What is that ?
 ## How to use 
 ## How it works 
+
 
 # VR Simulator
 ## What is that ?
