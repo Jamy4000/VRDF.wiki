@@ -3,7 +3,9 @@ The core package is the only one you need to use this framework. It contains som
 # SetupVR and Friends
 ## What is that ?
 SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
+
 ![Add SetupVR](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/AddSetupVRToScene.png)
+
 
 It contains 4 scripts:
 * _[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs)_: Fetch the current connected device and setup everything in static variables ([VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Static_Class/VRSF_Components.cs)). When done, raise the event OnSetupVRReady.
@@ -19,7 +21,9 @@ SetupVR contains a few children, each one following the current VR setup for all
 * _LeftController_: The object tracking the left controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.LeftController** once VRSF is Setup.
 * _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.RightController** once VRSF is Setup.
 * _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.VRCamera** once VRSF is Setup.
+
 ![SetupVR and Friends](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
+
 
 
 ## How to use 
@@ -63,10 +67,13 @@ The CBRA component help you setup Event Listeners to a user clicking on one of t
 
 ## How to use 
 All you need to do is place a CBRA Component in your scene (Hierarchy > Right Click > VRSF > Utils > Add CBRA Object) and setup the required parameters in the VRInteractionsAuthoring script. 
+
 ![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/VRInteractionAuthoringExample.png)
+
 Once you're done, no error should be shown in the VRInteractionsAuthoring Inspector, and you can now setup the responses. 
 To do that, look at the bottom part of the CBRA Component, and check the box "Display UnityEvents for Click/Touch Events". 
 You should now see all the UnityEvents you asked for in the inspector.
+
 ![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/CBRA_Events.png)
 
 **WARNING**: The CBRA Object WILL BE DESTROYED WHEN SETUP. Be sure to place nothing as children of this object, and to put the script containing the response to the UnityEvents on another GameObject.
@@ -76,6 +83,7 @@ The CBRA Systems are build on top of [the VRSF Input System](https://github.com/
 When the Input Systems notice an activity from the User, it adds a StartTouchingComponent or StartClickingComponent to the entity (depending on the interaction type specified in the VRInteractionsAuthoring). 
 The CBRAStartClickingSystem / CBRAStartTouchingSystem are then activated, as an entity is matching their filter. They check which entities match the type of interaction using the Interaction Component they have (Full list here), and check as well if the corresponding Action Dictionary in CBRADelegatesHolder has this entity as key. If so, it means there's at least one Listener to this interaction, so we raise the event. 
 The IsClicking/IsTouching Systems and StopTouching/StopClicking Systems work exactly the same, except that IsClicking/IsTouching Systems are running as long as the entity's component BaseInputCapture has its corresponding bool (IsClicking/IsTouching) set at true.
+
 
 
 # Controllers Model
