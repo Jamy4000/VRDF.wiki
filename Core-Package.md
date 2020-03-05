@@ -127,6 +127,7 @@ Once done, we either destroy the script ControllersMeshAuthoring or the gameObje
 # Fading Effect
 ## What is that ?
 ## How to use 
+// Todo : Explain Events, their parameters (speed override, fadeIn on fade out done, ...), the Fade In on SetupVRReady, ...
 ## How it works 
 
 
