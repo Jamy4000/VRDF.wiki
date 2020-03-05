@@ -5,7 +5,7 @@ The core package is the only one you need to use this framework. It contains som
 ## What is that ?
 SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
 
-![Add SetupVR](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/AddSetupVRToScene.png)
+![Add SetupVR](https://github.com/Jamy4000/VRSF_DOTS/tree/develop/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/AddSetupVRToScene.png)
 
 
 It contains 4 scripts:
@@ -23,7 +23,7 @@ SetupVR contains a few children, each one following the current VR setup for all
 * _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.RightController** once VRSF is Setup.
 * _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRSF_Components.VRCamera** once VRSF is Setup.
 
-![SetupVR and Friends](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
+![SetupVR and Friends](https://github.com/Jamy4000/VRSF_DOTS/tree/develop/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
 
 
 ## How to use 
@@ -73,19 +73,19 @@ The CBRA component help you setup Event Listeners to a user clicking on one of t
 ## How to use 
 All you need to do is place a CBRA Component in your scene (Hierarchy > Right Click > VRSF > Utils > Add CBRA Object) and setup the required parameters in the VRInteractionsAuthoring script. 
 
-![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/VRInteractionAuthoringExample.png)
+![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/develop/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/VRInteractionAuthoringExample.png)
 
 Once you're done, no error should be shown in the VRInteractionsAuthoring Inspector, and you can now setup the responses. 
 To do that, look at the bottom part of the CBRA Component, and check the box "Display UnityEvents for Click/Touch Events". 
 You should now see all the UnityEvents you asked for in the inspector.
 
-![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/CBRA_Events.png)
+![CBRA Setup](https://github.com/Jamy4000/VRSF_DOTS/tree/develop/VRSF_DOTS/Wiki_Resources/CorePackage/CBRA/CBRA_Events.png)
 
 **WARNING**: The CBRA Object WILL BE DESTROYED WHEN SETUP. Be sure to place nothing as children of this object, and to put the script containing the response to the UnityEvents on another GameObject.
  
 
 ## How it works 
-The CBRA Systems are build on top of [the VRSF Input System](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Inputs). We create a new Entity containing the BaseInputCapture, a Hand Tag (LeftHand or RightHand), a specific Button Tag, a CBRA Tag, and a ControllersInteractionType. On top of that, we add all of the UnityEvents Responses to [DelegateHolder Dictionaries](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Static_Class/CBRADelegatesHolder.cs), so all system can get them at any moment and raise them when necessary.
+The CBRA Systems are build on top of [the VRSF Input System](https://github.com/Jamy4000/VRSF_DOTS/tree/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/Inputs). We create a new Entity containing the BaseInputCapture, a Hand Tag (LeftHand or RightHand), a specific Button Tag, a CBRA Tag, and a ControllersInteractionType. On top of that, we add all of the UnityEvents Responses to [DelegateHolder Dictionaries](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Static_Class/CBRADelegatesHolder.cs), so all system can get them at any moment and raise them when necessary.
 
 When the Input Systems notice an activity from the User, it adds a StartTouchingComponent or StartClickingComponent to the entity (depending on the interaction type specified in the VRInteractionsAuthoring). 
 
