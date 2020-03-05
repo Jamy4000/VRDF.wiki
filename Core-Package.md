@@ -1,6 +1,7 @@
 The core package is the only one you need to use this framework. It contains some basic VR features, like an event handler for the controllers inputs, a Raycast system, a helper to generate Haptic on your controllers, and a fading effect. You can find in this page a description of all those features, and how to use them.
 
 # SetupVR and Friends
+
 ## What is that ?
 SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRSF > Add SetupVR to Scene. Only one instance is required.
 
@@ -25,9 +26,9 @@ SetupVR contains a few children, each one following the current VR setup for all
 ![SetupVR and Friends](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
 
 
-
 ## How to use 
 Just place it in your scene and everything will be setup automatically. If you want to test something special (for example, check the position of a World UI placed under the LeftController object compared to an Oculus Rift controllers model), you can chose to force a specific SDK using the parameters in DeviceToLoadAuthoring.
+
 
 ## How it works 
 [VRObjectsAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs) is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
@@ -56,14 +57,18 @@ private void YourCallbackMethod(OnSetupVRReady _)
 }
 ```
 
+
 ## Utils
 You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/SetupVR/Static_Class/VRSF_Components.cs) for some helpful methods, like how to set the user's position by moving the CameraRig using the VRCamera's position offset.
 
 
+
 # User Input: [Controllers Button Action Choser (CBRA)](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Components/ControllersButtonResponseAssigner.cs)
+
 
 ## What is that ?
 The CBRA component help you setup Event Listeners to a user clicking on one of the Controller's button. It's using a mix of MonoBehaviour for Authoring, ECS to check for inputs, and UnityEvents to let you link a method to a user's input. 
+
 
 ## How to use 
 All you need to do is place a CBRA Component in your scene (Hierarchy > Right Click > VRSF > Utils > Add CBRA Object) and setup the required parameters in the VRInteractionsAuthoring script. 
@@ -78,10 +83,14 @@ You should now see all the UnityEvents you asked for in the inspector.
 
 **WARNING**: The CBRA Object WILL BE DESTROYED WHEN SETUP. Be sure to place nothing as children of this object, and to put the script containing the response to the UnityEvents on another GameObject.
  
+
 ## How it works 
 The CBRA Systems are build on top of [the VRSF Input System](https://github.com/Jamy4000/VRSF_DOTS/tree/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Inputs). We create a new Entity containing the BaseInputCapture, a Hand Tag (LeftHand or RightHand), a specific Button Tag, a CBRA Tag, and a ControllersInteractionType. On top of that, we add all of the UnityEvents Responses to [DelegateHolder Dictionaries](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Static_Class/CBRADelegatesHolder.cs), so all system can get them at any moment and raise them when necessary.
+
 When the Input Systems notice an activity from the User, it adds a StartTouchingComponent or StartClickingComponent to the entity (depending on the interaction type specified in the VRInteractionsAuthoring). 
-The CBRAStartClickingSystem / CBRAStartTouchingSystem are then activated, as an entity is matching their filter. They check which entities match the type of interaction using the Interaction Component they have (Full list here), and check as well if the corresponding Action Dictionary in CBRADelegatesHolder has this entity as key. If so, it means there's at least one Listener to this interaction, so we raise the event. 
+
+The CBRAStartClickingSystem / CBRAStartTouchingSystem are then activated, as an entity is matching their filter. They check which entities match the type of interaction using the Interaction Component they have ([Full list here](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Enums/EControllersButton.cs)), and check as well if the corresponding Action Dictionary in CBRADelegatesHolder has this entity as key. If so, it means there's at least one Listener to this interaction, so we raise the event. 
+
 The IsClicking/IsTouching Systems and StopTouching/StopClicking Systems work exactly the same, except that IsClicking/IsTouching Systems are running as long as the entity's component BaseInputCapture has its corresponding bool (IsClicking/IsTouching) set at true.
 
 
