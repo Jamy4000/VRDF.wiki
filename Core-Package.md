@@ -126,8 +126,102 @@ Once done, we either destroy the script ControllersMeshAuthoring or the gameObje
 
 # Fading Effect
 ## What is that ?
+The fading effect is a feature often seen in Video Games letting you create a blend from black screen to your environment, or the other way around (from environment to black screen). 
+ 
 ## How to use 
-// Todo : Explain Events, their parameters (speed override, fadeIn on fade out done, ...), the Fade In on SetupVRReady, ...
+### Add in your Scene
+First of all, place a CameraFade component in your scene using the VRSF menu in Hierarchy (Right Click in Hierarchy > VRSF > Utils > Add Camera Fader).
+
+// TODO add image
+
+The newly created gameObject should automatically be placed under the first available camera in your scene. 
+
+**WARNING** Only one CameraFader can be placed in each scene.
+
+### Setup Variables
+You then have the possibility to modify a few variables, here's the description for each one of them:
+* _CameraFadeSpeed_: This is the base speed at which the fade in / fade out effect is going. A higher value make the fading effect go faster. This value can be override per event, check the StartFadingOutEvent and StarFadingInEvent below for more info.
+* _DestroyEntityOnSceneUnloaded_: Should the Camera Fader Entity be destroyed when switching the Active Scene ? We suggest to let this value at true as it may provoke unexpected behavior otherwise.
+* _PlanePrefab_: The Mesh that is displayed in front of the user to obstruct its vision. We would suggest to let it as default value.
+* _FadeMaterial_: The material placed on the mesh to fade out. You could for example change the color of the material to change the way the fading effect is looking. We suggest to let the shader as UI>Unlit>Transparent, as the code is based on that.
+* _FadeInOnSetupVRReady_: Should the screen be black on Start and fade in after the timer as reached TimeBeforeFirstFadeIn seconds (see below). If set at false, the scene will be visible as soon as SetupVR is ready (on Start()).
+* _TimeBeforeFirstFadeIn_: The time we should wait before start to fade in once SetupVR is done. Only visible when FadeInOnSetupVRReady is set at true.
+
+### Call Fading effect from code
+You can use this feature from within your code by calling one of those two events:
+
+* **[StartFadingOutEvent](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Events/StartFadingOutEvent.cs)**: This will launch a Fading Out effect (Transparent to Black). Two parameters are available:
+1. You can chose if, after the fade out is done, we should automatically start to fade in. Its base value is set to true, you only need to change the shouldFadeInWhenDone to false if you want a simple fade out (upon loading a new scene with a new SetupVR and CameraFader in it for example).
+2. You can override the fading speed specify in the editor by changing the default value of speedOverride in the event parameters. This value will be given as well to the next StartFadingInEvent if shouldFadeInWhenDone is set at true.
+
+```c#
+private void CallFadingOut() 
+{
+    // This next line call a Fading Out Effect that will automatically start a new Fade In effect when done. It as well keeps the value specified in the CameraFadeAuthoring
+    new StartFadingOutEvent();
+    // This next line call a Fading Out Effect, but the screen will stay black when done (no automatic fade in). It as well override the fading speed specified in the CameraFadeAuthoring
+    new StartFadingInEvent(false, 2.0f);
+}
+```
+
+* **[StartFadingInEvent](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Events/StartFadingInEvent.cs)**: This will launch a Fading In effect (Black to Transparent). You can override the fading speed specify in the editor by changing the default value of speedOverride in the event parameters.
+
+```c#
+private void CallFadingIn() 
+{
+    // This next line call a Fading In Effect and keep the value specified in the CameraFadeAuthoring
+    new StartFadingInEvent();
+    // This next line call a Fading In Effect while overriding the fading speed specified in the CameraFadeAuthoring
+    new StartFadingInEvent(2.0f);
+}
+```
+
+### Check when the Fading effect is done
+You may want to perform some action when one of the Fading effect is done (for example: Teleport a user to some place else once the Fading Out is done, and before Fading In start). To do this, two events are at your disposal for you to listen to:
+
+* **[OnFadingOutEndedEvent](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Events/OnFadingOutEndedEvent.cs)**: This event is raised as soon as the Fading Out event is done, and the user's screen is completely black. Here's how to listen to it and perform whatever you want:
+
+```c#
+private void Awake() 
+{
+    // Registration of your callback 
+    OnFadingOutEndedEvent.Listeners += YourCallbackMethod;
+}
+
+private void OnDestroy() 
+{
+    // Unregistration of your callback
+    OnFadingOutEndedEvent.Listeners -= YourCallbackMethod;
+}
+
+private void YourCallbackMethod(OnFadingOutEndedEvent _) 
+{
+    // your code here for when the Fade Out effect is done
+}
+```
+
+* **[OnFadingInEndedEvent](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Events/OnFadingInEndedEvent.cs)**: As for the OnFadingOutEndedEvent, this event is raised as soon as the Fading In event is done, and the user's screen is completely visible. Here's how to listen to it and perform whatever you want:
+
+```c#
+private void Awake() 
+{
+    // Registration of your callback 
+    OnFadingInEndedEvent.Listeners += YourCallbackMethod;
+}
+
+private void OnDestroy() 
+{
+    // Unregistration of your callback
+    OnFadingInEndedEvent.Listeners -= YourCallbackMethod;
+}
+
+private void YourCallbackMethod(OnFadingInEndedEvent_) 
+{
+    // your code here for when the Fade Out effect is done
+}
+```
+
+
 ## How it works 
 
 
