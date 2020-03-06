@@ -239,10 +239,31 @@ The last system used is the [CameraFadeOnSetupVRReadySystem](https://github.com/
 
 
 
+# Hand Movements
+## What is that ?
+This script is one of the only one that wasn't refactored to ECS, for ease-of-use purposes. 
+
+![Add Hand Velocity detector](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Wiki_Resources/CorePackage/HandMovements/AddComponent.png)
+
+It provides a basic code to detect the Velocity and Angular Velocity of the user's controllers. 
+
+## How to use 
+Simply place the HandVelocityDetector component on whichever object you desire, it doesn't matter. 
+
+![Hand Velocity Detector](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Wiki_Resources/CorePackage/HandMovements/HandVelocityDetectorParameters.png)
+
+Chose the hand you want to check using the provided boolean (Is Left Hand). You can then access two public variables by referencing the script, HandVelocity and HandAngularVelocity.
+
+## How it works 
+We use the XRNodes Library provided by Unity to check the Velocity and Angular Velocity of the nodes.
+
+
+
 # Haptic
 ## What is that ?
 ## How to use 
 ## How it works 
+
 
 
 # Raycasting
