@@ -225,21 +225,19 @@ private void YourCallbackMethod(OnFadingInEndedEvent_)
 
 
 ## How it works 
-The CameraFadeAuthoring script is creating a new entity based on the PlanePrefab provided in the parameter. As this prefab has a MeshRenderer, the entity will as well have a MeshRenderer component provided by the Hybrid Renderer package (that's actually the only reason we need this package in VRSF). 
+The [CameraFadeAuthoring](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Components/CameraFadeAuthoring.cs) script is creating a new entity based on the PlanePrefab provided in the parameter. As this prefab has a MeshRenderer, the entity will as well have a MeshRenderer component provided by the Hybrid Renderer package (that's actually the only reason we need this package in VRSF). 
 
-This entity will always be placed in front of the User's eyes (Camera) thanks to the CameraFadeTransformationSystem. This system as a reference to the VRSF_Components.VRCamera (or to the MainCamera if VRSF_Components.VRCamera is null) and place the plane 0.3 meter in front of it.
+This entity will always be placed in front of the User's eyes (Camera) thanks to the [CameraFadeTransformationSystem](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Systems/CameraFadeTransformationSystem.cs). This system as a reference to the VRSF_Components.VRCamera (or to the MainCamera if VRSF_Components.VRCamera is null) and place the plane 0.3 meter in front of it.
 
-The CameraFadeInSystem and CameraFadeOutSystem are taking care of adding the required Components to the entity so the CameraFadeSystem can modify the alpha of the plane's material accordingly. When one of the StartFading event is raise, those sytems either add a CameraFadeIn or a CameraFadeOut component to the entity.
+The [CameraFadeInSystem](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Systems/CameraFadeInSystem.cs) and [CameraFadeOutSystem](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Systems/CameraFadeOutSystem.cs) are taking care of adding the required Components to the entity so the [CameraFadeSystem](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Systems/CameraFadeSystem.cs) can modify the alpha of the plane's material accordingly. When one of the StartFading event is raise, those sytems either add a [CameraFadeIn](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Components/CameraFadeIn.cs) or a [CameraFadeOut](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Components/CameraFadeOut.cs) component (which are basically tags) to the entity.
 
 The CameraFadeSystem listen to those event as well to set the alpha of the plane to 1.0f (opaque) or 0.0f (transparent) respectively for the CameraFadeIn and the CameraFadeOut Events.
 
 One frame later, in the OnUpdate method, as we have now an entity containing the CameraFadeIn or CameraFadeOut component, the CameraFadeSystem can run and set the alpha going up or down accordingly.
 
- 
- 
-The last system used is the CameraFadeOnSetupVRReadySystem. This one is only used when the FadeInOnSetupVRReady is set to true in the editor. It calculates since when SetupVR is ready, and raise the StartFadingInEvent when the timer is above the time specified in TimeBeforeFirstFadeIn.
+The last system used is the [CameraFadeOnSetupVRReadySystem](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/FadingEffect/Systems/CameraFadeOnSetupVRReadySystem.cs). This one is only used when the FadeInOnSetupVRReady is set to true in the editor. It calculates since when SetupVR is ready, and raise the StartFadingInEvent when the timer is above the time specified in TimeBeforeFirstFadeIn.
 
- 
+
 
 # Haptic
 ## What is that ?
