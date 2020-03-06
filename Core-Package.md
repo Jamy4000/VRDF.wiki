@@ -71,15 +71,17 @@ You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/
 
 # VR Simulator
 ## What is that ?
-The VR Simulator is a debug feature to test your VR features without using a Headset. It's automatically activated if no VR Device is connected to your computer. This is quite helpful when you simply want to try basic stuffs, like UI, AI Behaviors, or in general features that do not require special Inputs from the User.
+The VR Simulator is a debug feature to test your VR features without using a Headset. It's automatically activated if no VR Device is connected to your computer. This is quite helpful when you simply want to try basic stuffs, like UI, AI Behaviors, or CBRA Responses for example ([see section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra)).
 
-Only two type of Inputs are simulated by the Simulator, the Trigger button and the Menu button. When clicking the Left Mouse Button, a new ObjectWasClickedEvent will be raised with the following parameters:
+To simulate user Inputs, you can use a SimulatorButtonProxy component ([More info below]()). So if you use a CBRA (see section below) component with Trigger as callback, When clicking the Left Mouse Button, a new ObjectWasClickedEvent will be raised with the following parameters:
 - *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
 - *ObjectClicked*: The GameObject that was just clicked by the user.
 
 The ObjectWasHoveredEvent is as well raised everytime the user is looking at something with the camera, and that the Object has a collider. When hovering something, a new ObjectWasClickedEvent will be raised with the following parameters:
 - *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
 - *ObjectHovered*: The GameObject that was just hovered by the user.
+
+For more info about those two events, checkout the section VR Interactions below.
 
 ```c#
 private void Awake() 
@@ -108,6 +110,9 @@ private void YourCallbackMethod(OnSetupVRReady _)
 ```
 
 ## How to use 
+## Setup basic parameters
+## Setup a Simulator Button Proxy
+
 ## How it works 
 
 
