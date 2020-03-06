@@ -81,6 +81,32 @@ The ObjectWasHoveredEvent is as well raised everytime the user is looking at som
 - *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
 - *ObjectHovered*: The GameObject that was just hovered by the user.
 
+```c#
+private void Awake() 
+{
+TODO: CHANGE THAT TO THE HOVERED AND CLICKED EVENT LISTENERS
+    // Registration of your callback 
+    OnSetupVRReady.Listeners += YourCallbackMethod;
+
+    /* If you are not sure that SetupVR will already be setup when you add your listener (meaning that your method won't be called)
+     * You can use this Method. It check if SetupVR is already setup, and if so, it raise your method. 
+     * If not, it register your listener as intended.
+    */
+    // OnSetupVRReady.RegisterSetupVRResponse(YourCallbackMethod);
+}
+
+private void OnDestroy() 
+{
+    // Unregistration of your callback, can be done in the callback itself technically
+    OnSetupVRReady.Listeners -= YourCallbackMethod;
+}
+
+private void YourCallbackMethod(OnSetupVRReady _) 
+{
+    // your code here
+}
+```
+
 ## How to use 
 ## How it works 
 
