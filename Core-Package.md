@@ -132,7 +132,7 @@ The fading effect is a feature often seen in Video Games letting you create a bl
 ### Add in your Scene
 First of all, place a CameraFade component in your scene using the VRSF menu in Hierarchy (Right Click in Hierarchy > VRSF > Utils > Add Camera Fader).
 
-// TODO add image
+![Add Camera Fader to Scene](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Wiki_Resources/CorePackage/FadingEffect/AddCameraFaderToScene.png)
 
 The newly created gameObject should automatically be placed under the first available camera in your scene. 
 
@@ -146,6 +146,8 @@ You then have the possibility to modify a few variables, here's the description 
 * _FadeMaterial_: The material placed on the mesh to fade out. You could for example change the color of the material to change the way the fading effect is looking. We suggest to let the shader as UI>Unlit>Transparent, as the code is based on that.
 * _FadeInOnSetupVRReady_: Should the screen be black on Start and fade in after the timer as reached TimeBeforeFirstFadeIn seconds (see below). If set at false, the scene will be visible as soon as SetupVR is ready (on Start()).
 * _TimeBeforeFirstFadeIn_: The time we should wait before start to fade in once SetupVR is done. Only visible when FadeInOnSetupVRReady is set at true.
+
+![Camera Fade Authoring](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Wiki_Resources/CorePackage/FadingEffect/CameraFadeAuthoringParameters.png)
 
 ### Call Fading effect from code
 You can use this feature from within your code by calling one of those two events:
@@ -223,7 +225,21 @@ private void YourCallbackMethod(OnFadingInEndedEvent_)
 
 
 ## How it works 
+The CameraFadeAuthoring script is creating a new entity based on the PlanePrefab provided in the parameter. As this prefab has a MeshRenderer, the entity will as well have a MeshRenderer component provided by the Hybrid Renderer package (that's actually the only reason we need this package in VRSF). 
 
+This entity will always be placed in front of the User's eyes (Camera) thanks to the CameraFadeTransformationSystem. This system as a reference to the VRSF_Components.VRCamera (or to the MainCamera if VRSF_Components.VRCamera is null) and place the plane 0.3 meter in front of it.
+
+The CameraFadeInSystem and CameraFadeOutSystem are taking care of adding the required Components to the entity so the CameraFadeSystem can modify the alpha of the plane's material accordingly. When one of the StartFading event is raise, those sytems either add a CameraFadeIn or a CameraFadeOut component to the entity.
+
+The CameraFadeSystem listen to those event as well to set the alpha of the plane to 1.0f (opaque) or 0.0f (transparent) respectively for the CameraFadeIn and the CameraFadeOut Events.
+
+One frame later, in the OnUpdate method, as we have now an entity containing the CameraFadeIn or CameraFadeOut component, the CameraFadeSystem can run and set the alpha going up or down accordingly.
+
+ 
+ 
+The last system used is the CameraFadeOnSetupVRReadySystem. This one is only used when the FadeInOnSetupVRReady is set to true in the editor. It calculates since when SetupVR is ready, and raise the StartFadingInEvent when the timer is above the time specified in TimeBeforeFirstFadeIn.
+
+ 
 
 # Haptic
 ## What is that ?
