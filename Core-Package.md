@@ -73,41 +73,7 @@ You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/
 ## What is that ?
 The VR Simulator is a debug feature to test your VR features without using a Headset. It's automatically activated if no VR Device is connected to your computer. This is quite helpful when you simply want to try basic stuffs, like UI, AI Behaviors, or CBRA Responses for example ([see section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra)).
 
-To simulate user Inputs, you can use a SimulatorButtonProxy component ([More info below]()). So if you use a CBRA (see section below) component with Trigger as callback, When clicking the Left Mouse Button, a new ObjectWasClickedEvent will be raised with the following parameters:
-- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
-- *ObjectClicked*: The GameObject that was just clicked by the user.
-
-The ObjectWasHoveredEvent is as well raised everytime the user is looking at something with the camera, and that the Object has a collider. When hovering something, a new ObjectWasClickedEvent will be raised with the following parameters:
-- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
-- *ObjectHovered*: The GameObject that was just hovered by the user.
-
-For more info about those two events, checkout the section VR Interactions below.
-
-```c#
-private void Awake() 
-{
-TODO: CHANGE THAT TO THE HOVERED AND CLICKED EVENT LISTENERS
-    // Registration of your callback 
-    OnSetupVRReady.Listeners += YourCallbackMethod;
-
-    /* If you are not sure that SetupVR will already be setup when you add your listener (meaning that your method won't be called)
-     * You can use this Method. It check if SetupVR is already setup, and if so, it raise your method. 
-     * If not, it register your listener as intended.
-    */
-    // OnSetupVRReady.RegisterSetupVRResponse(YourCallbackMethod);
-}
-
-private void OnDestroy() 
-{
-    // Unregistration of your callback, can be done in the callback itself technically
-    OnSetupVRReady.Listeners -= YourCallbackMethod;
-}
-
-private void YourCallbackMethod(OnSetupVRReady _) 
-{
-    // your code here
-}
-```
+To simulate user Inputs, you can use a SimulatorButtonProxy component ([More info below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#setup-a-simulator-button-proxy)). So if you use a [CBRA component](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra) when clicking the Specified Key on your keyboard, the CBRA will fetch the response. You can as well check the [Raycast Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#raycasting) and the [VRInteraction Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vrinteractions) to have more info about the different workflow and events raised when something is hovered/clicked. 
 
 ## How to use 
 ## Setup basic parameters
@@ -354,6 +320,50 @@ We use the XRNodes Library provided by Unity to send a Haptic Impulse to one of 
 # Raycasting
 ## What is that ?
 ## How to use 
+## How it works 
+
+
+
+# VR Interactions
+## What is that ?
+## How to use 
+FOR LATER:
+a new ObjectWasClickedEvent will be raised with the following parameters:
+- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
+- *ObjectClicked*: The GameObject that was just clicked by the user.
+
+The ObjectWasHoveredEvent is as well raised everytime the user is looking at something with the camera, and that the Object has a collider. When hovering something, a new ObjectWasClickedEvent will be raised with the following parameters:
+- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
+- *ObjectHovered*: The GameObject that was just hovered by the user.
+
+For more info about those two events, checkout the section VR Interactions below.
+
+```c#
+private void Awake() 
+{
+TODO: CHANGE THAT TO THE HOVERED AND CLICKED EVENT LISTENERS
+    // Registration of your callback 
+    OnSetupVRReady.Listeners += YourCallbackMethod;
+
+    /* If you are not sure that SetupVR will already be setup when you add your listener (meaning that your method won't be called)
+     * You can use this Method. It check if SetupVR is already setup, and if so, it raise your method. 
+     * If not, it register your listener as intended.
+    */
+    // OnSetupVRReady.RegisterSetupVRResponse(YourCallbackMethod);
+}
+
+private void OnDestroy() 
+{
+    // Unregistration of your callback, can be done in the callback itself technically
+    OnSetupVRReady.Listeners -= YourCallbackMethod;
+}
+
+private void YourCallbackMethod(OnSetupVRReady _) 
+{
+    // your code here
+}
+```
+
 ## How it works 
 
 
