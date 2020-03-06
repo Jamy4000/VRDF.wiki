@@ -69,6 +69,24 @@ You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/
 
 
 
+# VR Simulator
+## What is that ?
+The VR Simulator is a debug feature to test your VR features without using a Headset. It's automatically activated if no VR Device is connected to your computer. This is quite helpful when you simply want to try basic stuffs, like UI, AI Behaviors, or in general features that do not require special Inputs from the User.
+
+Only two type of Inputs are simulated by the Simulator, the Trigger button and the Menu button. When clicking the Left Mouse Button, a new ObjectWasClickedEvent will be raised with the following parameters:
+- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
+- *ObjectClicked*: The GameObject that was just clicked by the user.
+
+The ObjectWasHoveredEvent is as well raised everytime the user is looking at something with the camera, and that the Object has a collider. When hovering something, a new ObjectWasClickedEvent will be raised with the following parameters:
+- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
+- *ObjectHovered*: The GameObject that was just hovered by the user.
+
+## How to use 
+## How it works 
+
+
+
+
 # User Input: [Controllers Button Action Choser (CBRA)](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/CBRA/Components/ControllersButtonResponseAssigner.cs)
 
 
@@ -261,8 +279,44 @@ We use the XRNodes Library provided by Unity to check the Velocity and Angular V
 
 # Haptic
 ## What is that ?
+Haptic feature is the possibility to make one of the controller vibrate. It's a basic, often used feature in games which give a feedback to the user when he's doing an action. 
+
+It is use in VRSF in the UI Package, when the user interact with a UI element and will as well be use in a [later update of the Curve Teleporter](https://github.com/Jamy4000/VRSF_DOTS/issues/37).
+
 ## How to use 
+If you want to provoke a simple Haptic feedback to the user, you can either use:
+* The event provided by VRSF. You first chose the Hand receiving the feedback, and can then adapt the Amplitude and Duration of the feedback based on optional parameters:
+1. EHand: The controller receiving the feedback.
+2. Amplitude: How strong the haptic feedback should be. Only tested on Oculus devices. You can either set it via a float value, or use one of the provided EHapticAmplitude enumerator (VRSF.Core.Haptic.EHapticAmplitude).
+3. Duration: How long should the Haptic feedback take place. You can either set it via a float value corresponding to the time in seconds, or use one of the provided EHapticDuration enumerator (VRSF.Core.Haptic.EHapticAmplitude).
+
+```c#
+private void RaiseNewHapticFeedback() 
+{
+    // This provoke a small Haptic feedback in the right hand, lasting 1 second
+    new OnHapticRequestedEvent(EHand.RIGHT, EHapticDuration.MEDIUM, EHapticAmplitude.LIGHT);
+
+    // This provoke a strong Haptic feedback in the left hand, lasting 0.1 second
+    new OnHapticRequestedEvent(EHand.RIGHT, 0.1f, 1.0f);
+}
+```
+
+* The Native Unity, using XRNodes. Only copy paste those line and adapt your parameters accordingly:
+
+```c#
+private void RaiseNewHapticFeedback() 
+{
+    // This provoke a small Haptic feedback in the right hand, lasting 1 second
+    InputDevices.GetDeviceAtXRNode(XRNode.RightHand).SendHapticImpulse(0, 0.1f, 1.0f);
+
+    // This provoke a strong Haptic feedback in the left hand, lasting 0.1 second
+    InputDevices.GetDeviceAtXRNode(XRNode.LeftHand).SendHapticImpulse(0, 1.0f, 0.1f);
+}
+```
+
+
 ## How it works 
+We use the XRNodes Library provided by Unity to send a Haptic Impulse to one of the controller. It use a ComponentSystem, but doesn't Update itself as there's no entities to work on.
 
 
 
@@ -272,13 +326,9 @@ We use the XRNodes Library provided by Unity to check the Velocity and Angular V
 ## How it works 
 
 
+
+
 # Laser Pointer
-## What is that ?
-## How to use 
-## How it works 
-
-
-# VR Simulator
 ## What is that ?
 ## How to use 
 ## How it works 
