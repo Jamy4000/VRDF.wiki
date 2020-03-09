@@ -96,7 +96,7 @@ If you don't want to rotate using the Right Click, just remove the SimulatorRota
 ## Setup a Simulator Button Proxy
 To simulate user Inputs, you have to place a SimulatorButtonProxyAuthoring (SBPA) component next to a [PointerClickAuthoring](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions) or next to a [CBRA component](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra). 
 
-When adding one of these prefabs to the scene (Hierarchy > VRSF > Utils > Add CBRA Object OR Hierarchy > VRSF > Raycast > Add Raycaster with Laser and Click Feature), a SBPA is placed by default on the object. You can remove it if you do not need it, or simply let the Keyboard/Mouse key to None.
+When adding one of these prefabs to the scene (Hierarchy > VRSF > Utils > Add CBRA Object OR Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with Laser and Click Feature), a SBPA is placed by default on the object. You can remove it if you do not need it, or simply let the Keyboard/Mouse key to None.
 
 ## How it works 
 ### Movements and Rotation
@@ -360,7 +360,7 @@ VRSF integrate a native Raycasting System for VR. This calculate rays and raycas
 This feature let you use features like VR UI, Object Hovered events, or click with a controller on something.
 
 ## How to use 
-To create a VRRaycast entity, you need to place a VRRaycastAuthoring in your scene (either by adding the component to a gameObject, or by Right Clicking in the hierarchy > VRSF > Raycast > Add Basic Raycaster). 
+To create a VRRaycast entity, you need to place a VRRaycastAuthoring in your scene (either by adding the component to a gameObject, or by Right Clicking in the hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Basic Raycaster). 
 
 This script will take care of creating a new entity and adding to it all components that are required by the VRSF's Raycasting Systems. 
 
@@ -382,7 +382,7 @@ private void Awake()
 
 private void OnDestroy() 
 {
-    // Unregistration of your callback, can be done in the callback itself technically
+    // Unregistration of your callback
     OnObjectIsBeingHovered.Listeners -= YourCallbackMethod;
 }
 
@@ -393,7 +393,11 @@ private void YourCallbackMethod(OnObjectIsBeingHovered info)
 }
 ```
 
-3. **Access static variables**: For ease of use, we set the currently hovered and clicked object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteraction/Static_Class/InteractionVariableContainer.cs), and provide a boolean as well to check if something is currently being clicked or Hovered. For more info about the "click" part, please check the [VRInteractions Section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions).
+3. **Access static variables**: For ease of use, we set the currently hovered object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs), and provide a boolean as well to check if something is currently being Hovered. 
+
+_Warning_: You can as well only use those variables if the UseHoverFeature is set at true in the Inspector.
+
+For more info about the "click" part, please check the [VR Clicker Section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions).
 
 
 ## How it works 
@@ -401,7 +405,7 @@ The VR Raycast sytems is using three main Components, listed above : VRRaycastPa
 
 The **VRRayCalculationsSystem** is calculating the Rays for VR. If the Device Loaded isn't the Simulator, this system is running every frame and store the calculated Rays in the Ray variable of the VRRaycastOutputs.
 
-On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera.
+On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera. // TODO ACTUALLY CODE THIS SHIT
 
 The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are as well stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRSF).
 
@@ -409,46 +413,54 @@ Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and
 
 
 
-# VR Interactions
+# VR Clicker
 ## What is that ?
+This feature is here to let you click on 3D and 2D objects in VR without having to write a single line of code. The System work alongside the VR Raycast System, and, in case you want to click using a Raycast coming out of the controllers, it's highly recommended to let a LaserPointerAuthoring as well on the same GameObject.
+
+**IMPORTANT** You need a VR Clicker to be able to use the VR UI Package, and more precisely be able to click on all VR UI Elements.
+**IMPORTANT 2** All objects that can be clicked required a Collider, for the RaycastHit Systems to detect them !
+
 ## How to use 
-FOR LATER:
-// TODO Add Pointer CLick / Basic Raycaster
-a new ObjectWasClickedEvent will be raised with the following parameters:
+### Setup the VR Clicker
+You can Instantiate a new VR Clicker by Right Clicking in the Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with Laser and VR Clicker. You then need to set the parameters for the VRRaycastAuthoring and the VRInteractionsAuthoring. 
+
+It is here advice to use the Trigger button as ButtonToUse in the VRInteractionsAuthoring script, as it's the most common one used in VR. In the same idea, if you use the SimulatorButtonProxy provided in the Prefab, it's suggested to use the Left Mouse Click as set by default as well.
+
+A couple of things are optional on this prefab:
+* _SimulatorButtonProxyAuthoring_: as explained in the [VR Simulator Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#setup-a-simulator-button-proxy), this is not mandatory, it's just to help you test your app without having to struggle with putting your headset on. 
+* _LaserPointerAuthoring_: This component will display a Laser Pointer using a LineRenderer. You may remove this component and the LineRenderer next to it, but it's still advised to let it if you want to cast a Raycast from the Controllers and give a visual feedback to your users. [See the Section below for more info](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#laser-pointer). 
+
+### Fetch clicked objects
+This feature work quite as the Hover feature we wrote about just above; there's 3 ways to get the currently clicked object:
+
+1. **Create new Systems**: If you want to code using DOTS, you can create new Systems that filter entities which contains a _PointerClicker_ component. This will give you access to the button we're using for click check, from which hand we're waiting for the Input, and if the user can click right now. The entity is working with the Raycast System, so you can as well fetch all IComponentData listed [in the section above](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#how-to-use-7).
+
+2. **Use the provided events**: Every time the user is interacting correctly with the 'clicking' button (interaction provided in the VRInteractionsAuthoring), a new OnObjectIsBeingClicked will be raised with the following parameters:
 - *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
 - *ObjectClicked*: The GameObject that was just clicked by the user.
-
-The ObjectWasHoveredEvent is as well raised everytime the user is looking at something with the camera, and that the Object has a collider. When hovering something, a new ObjectWasClickedEvent will be raised with the following parameters:
-- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
-- *ObjectHovered*: The GameObject that was just hovered by the user.
-
-For more info about those two events, checkout the section VR Interactions below.
 
 ```c#
 private void Awake() 
 {
-TODO: CHANGE THAT TO THE HOVERED AND CLICKED EVENT LISTENERS
     // Registration of your callback 
-    OnSetupVRReady.Listeners += YourCallbackMethod;
-
-    /* If you are not sure that SetupVR will already be setup when you add your listener (meaning that your method won't be called)
-     * You can use this Method. It check if SetupVR is already setup, and if so, it raise your method. 
-     * If not, it register your listener as intended.
-    */
-    // OnSetupVRReady.RegisterSetupVRResponse(YourCallbackMethod);
+    OnObjectIsBeingClicked .Listeners += YourCallbackMethod;
 }
 
 private void OnDestroy() 
 {
-    // Unregistration of your callback, can be done in the callback itself technically
-    OnSetupVRReady.Listeners -= YourCallbackMethod;
+    // Unregistration of your callback
+    OnObjectIsBeingClicked .Listeners -= YourCallbackMethod;
 }
 
-private void YourCallbackMethod(OnSetupVRReady _) 
+private void YourCallbackMethod(OnObjectIsBeingClicked info) 
 {
     // your code here
+    Debug.LogFormat("Object {0} is being Clicked by raycast with origin {1}", info.ObjectClicked, info.RaycastOrigin);
 }
 ```
+
+3. **Access static variables**: For ease of use, we set the currently clicked object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs), and provide a boolean as well to check if something is currently being clicked. 
+
 
 ## How it works 
 
@@ -458,4 +470,5 @@ private void YourCallbackMethod(OnSetupVRReady _)
 # Laser Pointer
 ## What is that ?
 ## How to use 
-## How it works 
+## How it works  
+Two other scripts that are added when the setup of the LaserPointerAuthoring is done, LaserWidthSetter and LaserLengthSetter. 
