@@ -73,11 +73,24 @@ You can check the class [VRSF_Components](https://github.com/Jamy4000/VRSF_DOTS/
 ## What is that ?
 The VR Simulator is a debug feature to test your VR features without using a Headset. It's automatically activated if no VR Device is connected to your computer. This is quite helpful when you simply want to try basic stuffs, like UI, AI Behaviors, or CBRA Responses for example ([see section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra)).
 
-To simulate user Inputs, you can use a SimulatorButtonProxy component ([More info below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#setup-a-simulator-button-proxy)). So if you use a [CBRA component](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra) when clicking the Specified Key on your keyboard, the CBRA will fetch the response. You can as well check the [Raycast Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#raycasting) and the [VRInteraction Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions) to have more info about the different workflow and events raised when something is hovered/clicked. 
 
 ## How to use 
+The Simulator is a basic feature, always present in VRSF. If you don't want to move and rotate using the user inputs, remove the SimulatorMovementsAuthoring and SimulatorRotationAuthoring components placed on SetupVR. 
+
+
 ## Setup basic parameters
+### Simulator Movement Authoring
+If you want to change the Keyboard Keys used for moving around, change the Vertical and Horizontal variable of the InputManager (Edit > ProjectSettings > Inputs). 
+A few other parameters (speed, acceleration, ...) are available on the script, just check it under the SimulatorMovementsAuthoring component placed on SetupVR.
+
+### Simulator Rotation Authoring
+If you want to use another key than the Right Click for the Simulator Rotation, you need to change the code as it's a Hard Coded feature. The script is called [SimulatorRotator.cs](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/Simulator/Movements/Systems/SimulatorRotator.cs) and is situated under the Assets/VRSF/Core/Scripts/Simulator/Movements folder.
+A few other parameters (speed, acceleration, ...) are available on the script, just check it under the SimulatorRotationAuthoring component placed on SetupVR.
+
 ## Setup a Simulator Button Proxy
+To simulate user Inputs, you have to place a SimulatorButtonProxyAuthoring (SBPA) component next to a [PointerClickAuthoring](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions) or next to a [CBRA component](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra). 
+
+When adding one of these prefabs to the scene (Hierarchy > VRSF > Utils > Add CBRA Object OR Hierarchy > VRSF > Raycast > Add Raycaster with Laser and Click Feature), a SBPA is placed by default on the object. You can remove it if you do not need it, or simply let the Keyboard/Mouse key to None.
 
 ## How it works 
 
@@ -328,6 +341,7 @@ We use the XRNodes Library provided by Unity to send a Haptic Impulse to one of 
 ## What is that ?
 ## How to use 
 FOR LATER:
+// TODO Add Pointer CLick / Basic Raycaster
 a new ObjectWasClickedEvent will be raised with the following parameters:
 - *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
 - *ObjectClicked*: The GameObject that was just clicked by the user.
