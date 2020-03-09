@@ -352,8 +352,60 @@ We use the XRNodes Library provided by Unity to send a Haptic Impulse to one of 
 
 # Raycasting
 ## What is that ?
+VRSF integrate a native Raycasting System for VR. This calculate rays and raycast hits coming from 3 custom positions:
+* The Camera: this correspond to VRSF_Component.VRCamera, which is one of the deep child of SetupVR. You can still use this system though, as it looks for a GameObject with tag "MainCamera" when VRSF_Component.VRCamera is null.
+* The Left Controller: this correspond to VRSF_Component.LeftController, which is one of the deep child of SetupVR.
+* The Right Controller: this correspond to VRSF_Component.RightController, which is one of the deep child of SetupVR.
+
+This feature let you use features like VR UI, Object Hovered events, or click with a controller on something.
+
 ## How to use 
+To create a VRRaycast entity, you need to place a VRRaycastAuthoring in your scene (either by adding the component to a gameObject, or by Right Clicking in the hierarchy > VRSF > Raycast > Add Basic Raycaster). 
+
+This script will take care of creating a new entity and adding to it all components that are required by the VRSF's Raycasting Systems. 
+
+To access the Raycast Systems results, three options are left to you:
+
+1. **Create new Systems**: If you want to code using DOTS, you can create new Systems that filter entities which contains one of the following IComponentData:
+* _VRRaycastParameters_: Give you access to variable that were set in Editor and that shouldn't change (excluded Layers, max Raycast distance, ...)
+* _VRRaycastOrigin_: Just to know from where this entity is starting it's Raycasting.
+* _VRRaycastOutputs_: The actual output of the calculations, with a Ray and a RaycastHit variable.
+
+2. **Use the provided events**: When the UseHoverFeature checkbox is set at true in the editor, you can listen to the following event to know whenever something is hovered with a Raycast. The event is raised as well when nothing is hovered anymore, with null as value of the ObjectHovered variable.
+
+```c#
+private void Awake() 
+{
+    // Registration of your callback 
+    OnObjectIsBeingHovered.Listeners += YourCallbackMethod;
+}
+
+private void OnDestroy() 
+{
+    // Unregistration of your callback, can be done in the callback itself technically
+    OnObjectIsBeingHovered.Listeners -= YourCallbackMethod;
+}
+
+private void YourCallbackMethod(OnObjectIsBeingHovered info) 
+{
+    // your code here
+    Debug.LogFormat("Object {0} is being Hovered by raycast with origin {1}", info.ObjectHovered, info.RaycastOrigin);
+}
+```
+
+3. **Access static variables**: For ease of use, we set the currently hovered and clicked object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteraction/Static_Class/InteractionVariableContainer.cs), and provide a boolean as well to check if something is currently being clicked or Hovered. For more info about the "click" part, please check the [VRInteractions Section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions).
+
+
 ## How it works 
+The VR Raycast sytems is using three main Components, listed above : VRRaycastParameters, VRRaycastOrigin and VRRaycastOutputs.
+
+The **VRRayCalculationsSystem** is calculating the Rays for VR. If the Device Loaded isn't the Simulator, this system is running every frame and store the calculated Rays in the Ray variable of the VRRaycastOutputs.
+
+On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera.
+
+The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are as well stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRSF).
+
+Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and will raise the OnObjectIsBeingHovered event with the corresponding parameters.
 
 
 
