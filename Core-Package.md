@@ -75,17 +75,23 @@ The VR Simulator is a debug feature to test your VR features without using a Hea
 
 
 ## How to use 
-The Simulator is a basic feature, always present in VRSF. If you don't want to move and rotate using the user inputs, remove the SimulatorMovementsAuthoring and SimulatorRotationAuthoring components placed on SetupVR. 
+The Simulator is a basic feature, always present in VRSF. You don't need to do anything to use it.
 
 
 ## Setup basic parameters
 ### Simulator Movement Authoring
 If you want to change the Keyboard Keys used for moving around, change the Vertical and Horizontal variable of the InputManager (Edit > ProjectSettings > Inputs). 
+
 A few other parameters (speed, acceleration, ...) are available on the script, just check it under the SimulatorMovementsAuthoring component placed on SetupVR.
+
+If you don't want to move using the user inputs, just remove the SimulatorMovementsAuthoring component. 
 
 ### Simulator Rotation Authoring
 If you want to use another key than the Right Click for the Simulator Rotation, you need to change the code as it's a Hard Coded feature. The script is called [SimulatorRotator.cs](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/Simulator/Movements/Systems/SimulatorRotator.cs) and is situated under the Assets/VRSF/Core/Scripts/Simulator/Movements folder.
+
 A few other parameters (speed, acceleration, ...) are available on the script, just check it under the SimulatorRotationAuthoring component placed on SetupVR.
+
+If you don't want to rotate using the Right Click, just remove the SimulatorRotationAuthoring component. 
 
 ## Setup a Simulator Button Proxy
 To simulate user Inputs, you have to place a SimulatorButtonProxyAuthoring (SBPA) component next to a [PointerClickAuthoring](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions) or next to a [CBRA component](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra). 
@@ -93,7 +99,21 @@ To simulate user Inputs, you have to place a SimulatorButtonProxyAuthoring (SBPA
 When adding one of these prefabs to the scene (Hierarchy > VRSF > Utils > Add CBRA Object OR Hierarchy > VRSF > Raycast > Add Raycaster with Laser and Click Feature), a SBPA is placed by default on the object. You can remove it if you do not need it, or simply let the Keyboard/Mouse key to None.
 
 ## How it works 
+### Movements and Rotation
+The Movements and Rotation authoring scripts (placed on SetupVR by default) are creating the entities with the necessary components to make the Simulator Systems work, and pass them the parameters provided in the Editor.
 
+The movement system is just checking if there's an Input given by the user that correspond to the "Vertical" and "Horizontal" variable of the Input Manager. If so, it moves the CameraRig based on those inputs and on the acceleration and speed variables provided in the Authoring script.
+
+The rotation system is simply checking if there's an Input given by the user that correspond to the mouse Right Click (by default). If so, it rotate the CameraRig based on this input and on the speed variable provided in the Authoring script.
+
+### Inputs
+The inputs for the simulator are, as specified above, handled by the SimulatorButtonProxy scripts. When the SBPA is setup correctly next to a CBRA or a PointerClickAuthoring script, and those components have created the corresponding entity, we call its method AddSimulatorButtonProxy. This script will add to the created entity 2 new components, the SimulatorButtonProxy which contains the button to simulate (precised in the VRInteractionAuthoring script), and, depending on the case, a SimulatorButtonKeyCode or a SimulatorButtonMouse component, containing the Key we're using to simulate the VR Button.
+
+Once those are setup, the different systems run (one for the Keyboard Buttons, one for the Mouse Buttons), checking the User Input.
+
+If an input appear, we add a StartClickingEventComp or a StartTouchingEventComp (still depending on what type of Interaction Type you gave in the VRInteractionsAuthoring script). This component will be removed either by a CBRA System or a PointerClick System.
+
+If a key/mouse button goes up, we add a StopClickingEventComp or a StopTouchingEventComp (still depending on what type of Interaction Type you gave in the VRInteractionsAuthoring script).
 
 
 
