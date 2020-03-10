@@ -463,7 +463,7 @@ private void YourCallbackMethod(OnObjectIsBeingClicked info)
 
 
 ## How it works 
-
+This system is working alongside the VR Raycast System and the Interaction System. When a user is pressing the key specified in the VRInteractionAuthoring, the boolean IsClicking/IsTouching in the BaseInputCapture component is switching to true, which make the 
 
 
 
