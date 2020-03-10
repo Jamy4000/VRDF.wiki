@@ -371,25 +371,38 @@ To access the Raycast Systems results, three options are left to you:
 * _VRRaycastOrigin_: Just to know from where this entity is starting it's Raycasting.
 * _VRRaycastOutputs_: The actual output of the calculations, with a Ray and a RaycastHit variable.
 
-2. **Use the provided events**: When the UseHoverFeature checkbox is set at true in the editor, you can listen to the following event to know whenever something is hovered with a Raycast. The event is raised as well when nothing is hovered anymore, with null as value of the ObjectHovered variable.
+2. **Use the provided events**: When the UseHoverFeature checkbox is set at true in the VRRaycastAuthoring Inspector, you can listen to the following events to know whenever something is being hovered with a Raycast. 
 
 ```c#
 private void Awake() 
 {
     // Registration of your callback 
-    OnObjectIsBeingHovered.Listeners += YourCallbackMethod;
+    OnStartHoveringObject.Listeners += DoSomethingOnStartHovering;
+    OnObjectIsBeingHovered.Listeners += DoSomethingOnIsHovering;
+    OnStopHoveringObject.Listeners += DoSomethingOnStopHovering;
 }
 
 private void OnDestroy() 
 {
     // Unregistration of your callback
-    OnObjectIsBeingHovered.Listeners -= YourCallbackMethod;
+    OnStartHoveringObject.Listeners -= DoSomethingOnStartHovering;
+    OnObjectIsBeingHovered.Listeners -= DoSomethingOnIsHovering;
+    OnStopHoveringObject.Listeners -= DoSomethingOnStopHovering;
 }
 
-private void YourCallbackMethod(OnObjectIsBeingHovered info) 
+private void DoSomethingOnStartHovering(OnStartHoveringObject info)
 {
-    // your code here
-    Debug.LogFormat("Object {0} is being Hovered by raycast with origin {1}", info.ObjectHovered, info.RaycastOrigin);
+    Debug.LogFormat("We just started Hovering something. Ray Origin was {0} and the object is {1}.", info.RaycastOrigin, info.HoveredObject);
+}
+
+private void DoSomethingOnIsHovering(OnObjectIsBeingHovered info)
+{
+    Debug.LogFormat("Something is being hovered right now. Ray Origin was {0} and the object is {1}.", info.RaycastOrigin, info.HoveredObject);
+}
+
+private void DoSomethingOnStopHovering(OnStopHoveringObject info)
+{
+   Debug.LogFormat("Something was being hovered and isn't anymore. Ray Origin was {0} and the object was {1}.", info.RaycastOrigin, info.UnhoveredObject);
 }
 ```
 
@@ -397,7 +410,7 @@ private void YourCallbackMethod(OnObjectIsBeingHovered info)
 
 _Warning_: You can as well only use those variables if the UseHoverFeature is set at true in the Inspector.
 
-For more info about the "click" part, please check the [VR Clicker Section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions).
+For more info about how to "click" on objects, please check the [VR Clicker Section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions).
 
 
 ## How it works 
@@ -405,11 +418,11 @@ The VR Raycast sytems is using three main Components, listed above : VRRaycastPa
 
 The **VRRayCalculationsSystem** is calculating the Rays for VR. If the Device Loaded isn't the Simulator, this system is running every frame and store the calculated Rays in the Ray variable of the VRRaycastOutputs.
 
-On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera. // TODO ACTUALLY CODE THIS SHIT
+On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera.
 
 The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are as well stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRSF).
 
-Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and will raise the OnObjectIsBeingHovered event with the corresponding parameters.
+Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and will raise the three events presented above, with the corresponding parameters.
 
 
 
@@ -417,45 +430,59 @@ Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and
 ## What is that ?
 This feature is here to let you click on 3D and 2D objects in VR without having to write a single line of code. The System work alongside the VR Raycast System, and, in case you want to click using a Raycast coming out of the controllers, it's highly recommended to let a LaserPointerAuthoring as well on the same GameObject.
 
-**IMPORTANT** You need a VR Clicker to be able to use the VR UI Package, and more precisely be able to click on all VR UI Elements.
-**IMPORTANT 2** All objects that can be clicked required a Collider, for the RaycastHit Systems to detect them !
+**IMPORTANT** You need a VR Clicker to be able to use the VR UI Package, and more precisely to be able to click on all VR UI Elements.
+
+**IMPORTANT 2** All objects that can be clicked requires a Collider (trigger or not), for the RaycastHit Systems to detect them !
+
 
 ## How to use 
 ### Setup the VR Clicker
-You can Instantiate a new VR Clicker by Right Clicking in the Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with Laser and VR Clicker. You then need to set the parameters for the VRRaycastAuthoring and the VRInteractionsAuthoring. 
+You can Instantiate a new VR Clicker by Right Clicking in the Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with VR Clicker (or Add Raycaster with Laser and VR Clicker //TODO CODE THIS IN EDITOR SCRIPT). You then need to set the parameters for the VRRaycastAuthoring and the VRInteractionsAuthoring. 
 
-It is here advice to use the Trigger button as ButtonToUse in the VRInteractionsAuthoring script, as it's the most common one used in VR. In the same idea, if you use the SimulatorButtonProxy provided in the Prefab, it's suggested to use the Left Mouse Click as set by default as well.
+I strongly advice to use the Trigger button as ButtonToUse in the VRInteractionsAuthoring script, as it's the most common one used in VR. If you use the SimulatorButtonProxy provided in the alongside the VRClicker, I would as well suggest to use the Left Mouse Click, set by default.
 
 A couple of things are optional on this prefab:
 * _SimulatorButtonProxyAuthoring_: as explained in the [VR Simulator Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#setup-a-simulator-button-proxy), this is not mandatory, it's just to help you test your app without having to struggle with putting your headset on. 
 * _LaserPointerAuthoring_: This component will display a Laser Pointer using a LineRenderer. You may remove this component and the LineRenderer next to it, but it's still advised to let it if you want to cast a Raycast from the Controllers and give a visual feedback to your users. [See the Section below for more info](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#laser-pointer). 
 
+
 ### Fetch clicked objects
-This feature work quite as the Hover feature we wrote about just above; there's 3 ways to get the currently clicked object:
+This feature work in the same way as [the Hovering feature we were writing about just above](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#raycasting); there's 3 methods to get the currently clicked object:
 
-1. **Create new Systems**: If you want to code using DOTS, you can create new Systems that filter entities which contains a _PointerClicker_ component. This will give you access to the button we're using for click check, from which hand we're waiting for the Input, and if the user can click right now. The entity is working with the Raycast System, so you can as well fetch all IComponentData listed [in the section above](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#how-to-use-7).
+1. **Create new Systems**: If you want to code using DOTS, you can create new Systems that filter entities which contains a _VRClicker_ component. This will give you access to the button we're using for click check, from which hand we're waiting for the Input, and if the user can click right now. The entity is working with the Raycast System, so you can as well fetch all IComponentData listed [in the section above](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#how-to-use-7).
 
-2. **Use the provided events**: Every time the user is interacting correctly with the 'clicking' button (interaction provided in the VRInteractionsAuthoring), a new OnObjectIsBeingClicked will be raised with the following parameters:
-- *RayOrigin*: The Raycast origin will return ERayOrigin.Camera (VRSF.Core.Raycast.ERayOrigin).
-- *ObjectClicked*: The GameObject that was just clicked by the user.
+2. **Use the provided events**: Every time the user is interacting correctly with the 'clicking' button (interaction provided in the VRInteractionsAuthoring), a set of three events are raised one after the other. Here's how to use them:
 
 ```c#
 private void Awake() 
 {
     // Registration of your callback 
-    OnObjectIsBeingClicked .Listeners += YourCallbackMethod;
+    OnVRClickerStartClicking.Listeners += DoSomethingOnStartClicking;
+    OnVRClickerIsClicking.Listeners += DoSomethingOnIsClicking;
+    OnVRClickerStopClicking.Listeners += DoSomethingOnStopClicking;
 }
 
 private void OnDestroy() 
 {
     // Unregistration of your callback
-    OnObjectIsBeingClicked .Listeners -= YourCallbackMethod;
+    OnVRClickerStartClicking.Listeners -= DoSomethingOnStartClicking;
+    OnVRClickerIsClicking.Listeners -= DoSomethingOnIsClicking;
+    OnVRClickerStopClicking.Listeners -= DoSomethingOnStopClicking;
 }
 
-private void YourCallbackMethod(OnObjectIsBeingClicked info) 
+private void DoSomethingOnStartClicking(OnVRClickerStartClicking info)
 {
-    // your code here
-    Debug.LogFormat("Object {0} is being Clicked by raycast with origin {1}", info.ObjectClicked, info.RaycastOrigin);
+    Debug.LogFormat("We just started Clicking on something. Ray Origin was {0} and the object is {1}.", info.RaycastOrigin, info.ClickedObject);
+}
+
+private void DoSomethingOnIsClicking(OnVRClickerIsClicking info)
+{
+    Debug.LogFormat("Something is being clicked right now. Ray Origin was {0} and the object is {1}.", info.RaycastOrigin, info.ClickedObject);
+}
+
+private void DoSomethingOnStopClicking(OnVRClickerStopClicking info)
+{
+   Debug.LogFormat("Something was being clicked and isn't anymore. Ray Origin was {0} and the object was {1}.", info.RaycastOrigin, info.UnclickedObject);
 }
 ```
 
@@ -463,7 +490,7 @@ private void YourCallbackMethod(OnObjectIsBeingClicked info)
 
 
 ## How it works 
-This system is working alongside the VR Raycast System and the Interaction System. When a user is pressing the key specified in the VRInteractionAuthoring, the boolean IsClicking/IsTouching in the BaseInputCapture component is switching to true, which make the 
+
 
 
 
