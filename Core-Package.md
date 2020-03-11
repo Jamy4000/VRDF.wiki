@@ -490,7 +490,17 @@ private void DoSomethingOnStopClicking(OnVRClickerStopClicking info)
 
 
 ## How it works 
+The VR Clicker Sytems is basically a layer build on top of the VRRaycast System, the VR Inputs System and the VR Interactions Systems. It works kind of like the CBRA System, but using raycast to check which object is clicked.
 
+The [VRClickerAuthoring script](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRClicker/Authoring/VRClickerAuthoring.cs) has a unique method, _AddPointerClickComponents_, called from the VRRaycastAuthoring. This method take the entity created in the VRRaycastAuthoring script and add the VRClicker component on it, as well as the VR Interactions components using the _InteractionSetupHelper.SetupInteractions_ method.
+
+Once everything is setup correctly, the PointerClickingSystem, and the PointerStopClickingSystem can run. 
+1. **PointerStartClickingSystem**: This system wait until a _StartClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and check which object is currently being hit. It then raise the _OnVRClickerStartClicking_ event accordingly (raised as well when nothing is hit).
+2. **PointerIsClickingSystem**: This system is running as long as there's no _StartClickingEventComp_ or _StopClickingEventComp_ on the VRClicker Entity. When it's the case, the system is activated and check if the VRClicker is currently clicking (VRClicker.IsClicking, set in PointerStartClickingSystem and PointerStopClickingSystem). If the user is indeed clicking, we raise the _OnVRClickerIsClicking_ event (raised as well when nothing is hit).
+3. **PointerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) script.
+
+
+**WARNING** The value of the ClickedObject in _OnVRClickerStartClicking_ and _OnVRClickerIsClicking_, as well as the UnclickedObject in _OnVRClickerStopClicking_ events, will always be the same : If the user clicked on a cube first, and then move its laser around, pointing at something else, you will still get the cube as the currently clicked object.
 
 
 
