@@ -437,9 +437,9 @@ This feature is here to let you click on 3D and 2D objects in VR without having 
 
 ## How to use 
 ### Setup the VR Clicker
-You can Instantiate a new VR Clicker by Right Clicking in the Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with VR Clicker (or Add Raycaster with Laser and VR Clicker //TODO CODE THIS IN EDITOR SCRIPT). You then need to set the parameters for the VRRaycastAuthoring and the VRInteractionsAuthoring. 
+You can Instantiate a new VR Clicker by Right Clicking in the Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with VR Clicker (or Add Raycaster with Laser and VR Clicker). You then need to set the parameters for the VRRaycastAuthoring and the VRInteractionsAuthoring. 
 
-I strongly advice to use the Trigger button as ButtonToUse in the VRInteractionsAuthoring script, as it's the most common one used in VR. If you use the SimulatorButtonProxy provided in the alongside the VRClicker, I would as well suggest to use the Left Mouse Click, set by default.
+I strongly suggest to use the Trigger button as ButtonToUse in the VRInteractionsAuthoring script, as it's the most common one used in VR. If you use the SimulatorButtonProxy provided in the alongside the VRClicker, I would also suggest to use the Left Mouse Click (set by default).
 
 A couple of things are optional on this prefab:
 * _SimulatorButtonProxyAuthoring_: as explained in the [VR Simulator Section](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#setup-a-simulator-button-proxy), this is not mandatory, it's just to help you test your app without having to struggle with putting your headset on. 
@@ -492,12 +492,12 @@ private void DoSomethingOnStopClicking(OnVRClickerStopClicking info)
 ## How it works 
 The VR Clicker Sytems is basically a layer build on top of the VRRaycast System, the VR Inputs System and the VR Interactions Systems. It works kind of like the CBRA System, but using raycast to check which object is clicked.
 
-The [VRClickerAuthoring script](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRClicker/Authoring/VRClickerAuthoring.cs) has a unique method, _AddPointerClickComponents_, called from the VRRaycastAuthoring. This method take the entity created in the VRRaycastAuthoring script and add the VRClicker component on it, as well as the VR Interactions components using the _InteractionSetupHelper.SetupInteractions_ method.
+The [VRClickerAuthoring script](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRClicker/Authoring/VRClickerAuthoring.cs) has a unique method, _AddPointerClickComponents_, called from the VRRaycastAuthoring. This method takes the entity created in the VRRaycastAuthoring script and add the VRClicker component on it, as well as the VR Interactions components using the [InteractionSetupHelper.SetupInteractions](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionSetupHelper.cs) method.
 
-Once everything is setup correctly, the PointerClickingSystem, and the PointerStopClickingSystem can run. 
-1. **PointerStartClickingSystem**: This system wait until a _StartClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and check which object is currently being hit. It then raise the _OnVRClickerStartClicking_ event accordingly (raised as well when nothing is hit).
-2. **PointerIsClickingSystem**: This system is running as long as there's no _StartClickingEventComp_ or _StopClickingEventComp_ on the VRClicker Entity. When it's the case, the system is activated and check if the VRClicker is currently clicking (VRClicker.IsClicking, set in PointerStartClickingSystem and PointerStopClickingSystem). If the user is indeed clicking, we raise the _OnVRClickerIsClicking_ event (raised as well when nothing is hit).
-3. **PointerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) script.
+Once everything is setup correctly, the VRClicker Systems can start running: 
+1. **VRClickerStartClickingSystem**: This system wait until a _StartClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and check which object is currently being hit. It then raise the _OnVRClickerStartClicking_ event accordingly (raised as well when nothing is hit).
+2. **VRClickerIsClickingSystem**: This system is running as long as there's no _StartClickingEventComp_ or _StopClickingEventComp_ on the VRClicker Entity. When it's the case, the system is activated and check if the VRClicker is currently clicking (VRClicker.IsClicking, set in VRClickerStartClickingSystem and VRClickerStopClickingSystem). If the user is indeed clicking, we raise the _OnVRClickerIsClicking_ event (raised as well when nothing is hit).
+3. **VRClickerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) script.
 
 
 **WARNING** The value of the ClickedObject in _OnVRClickerStartClicking_ and _OnVRClickerIsClicking_, as well as the UnclickedObject in _OnVRClickerStopClicking_ events, will always be the same : If the user clicked on a cube first, and then move its laser around, pointing at something else, you will still get the cube as the currently clicked object.
@@ -506,6 +506,25 @@ Once everything is setup correctly, the PointerClickingSystem, and the PointerSt
 
 # Laser Pointer
 ## What is that ?
+The Laser Pointer is a feature often used in VR: It creates a Laser that starts from the one of the controller, and help you point at something (like UI Elements for example). 
+
+When using the VR Clicker feature for controllers, it's strongly recommended to add a Laser Pointer to help the user see what he's pointing at.
+
 ## How to use 
+To place a Laser Pointer in the scene, Right Click in the Hierarchy > VRSF > Raycast, Laser and VR Clicker > Add Raycaster with Laser Pointer (or Add Raycaster with Laser and VR Clicker). 
+
+You then have to set the parameters in the VRRaycastAuthoring script and the LaserPointerAuthoring script, and you're good to go !
+
+The laser is slowly disappearing by default when not hitting anything (or when hitting object that are placed in the Excluded Layers of the VRRaycastAuthoring Inspector). If you want to disable this, simply bring the **Disappearance Speed** parameter to 0.
+
 ## How it works  
-Two other scripts that are added when the setup of the LaserPointerAuthoring is done, LaserWidthSetter and LaserLengthSetter. 
+The VRRaycastAuthoring wil call the _AddLaserPointerComponents_ method from the LaserPointerAuthoring, which will add the different required components to the entity provided in the parameters of the method. Here's a list of those Components:
+* _LaserPointerState_: Handle the actual state of the laser pointer.
+* _LaserPointerLength_: Contains the mandatory variables to calculate the length of the laser, as well as its end position.
+* _LaserPointerVisibility_: Used to calculate the disappearance speed of the laser. If the Disappearance Speed is set to 0 or less, this component won't be added, and the LaserPointerVisibilitySystem won't run.
+
+The _LaserPointerLengthSystem_, _LaserPointerVisibilitySystem_ and _LaserPointerStateSystem_ scripts are then running to keep the LineRenderer updated on which EndPoint it should reach, if it should be displayed or not, and, if set correctly, at which speed is the laser disappearing.
+
+To connect the Entities Systems to our LineRenderer, we need a link between Systems and MonoBehaviors scripts. For that, two scripts are added alongside the LineRender, once the LaserPointerAuthoring is done with its setup: 
+* _LaserWidthSetter_: Set the Length (LineRenderer.SetPositions(1, newLength)) of the LineRenderer using an event callback raised within the ECS Systems: OnLaserLengthChanged. Raised within the LaserPointerLengthSystem.
+* _LaserLengthSetter_: Set the Width (LineRenderer.startWidth and LineRenderer.endWidth) of the LineRenderer using an event callback raised within the ECS Systems: OnLaserLengthChanged. Raised within the LaserPointerVisibiltySystem.
