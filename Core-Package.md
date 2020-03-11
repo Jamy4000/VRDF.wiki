@@ -55,6 +55,11 @@ private void OnDestroy()
 {
     // Unregistration of your callback, can be done in the callback itself technically
     OnSetupVRReady.Listeners -= YourCallbackMethod;
+
+    /* 
+     * If you used OnSetupVRReady.RegisterSetupVRResponse(YourCallbackMethod), it is strongly adviced to use this method to unregister your callback.
+     */
+    // OnSetupVRReady.UnregisterSetupVRCallback(YourCallbackMethod);
 }
 
 private void YourCallbackMethod(OnSetupVRReady _) 
