@@ -358,9 +358,9 @@ We use the XRNodes Library provided by Unity to send a Haptic Impulse to one of 
 # Raycasting
 ## What is that ?
 VRSF integrate a native Raycasting System for VR. This calculate rays and raycast hits coming from 3 custom positions:
-* The Camera: this correspond to VRSF_Component.VRCamera, which is one of the deep child of SetupVR. You can still use this system though, as it looks for a GameObject with tag "MainCamera" when VRSF_Component.VRCamera is null.
-* The Left Controller: this correspond to VRSF_Component.LeftController, which is one of the deep child of SetupVR.
-* The Right Controller: this correspond to VRSF_Component.RightController, which is one of the deep child of SetupVR.
+* **The Camera**: this correspond to VRSF_Component.VRCamera, which is one of the deep child of SetupVR. You can still use this system though, as it looks for a GameObject with tag "MainCamera" when VRSF_Component.VRCamera is null.
+* **The Left Controller**: this correspond to VRSF_Component.LeftController, which is one of the deep child of SetupVR.
+* **The Right Controller**: this correspond to VRSF_Component.RightController, which is one of the deep child of SetupVR.
 
 This feature let you use features like VR UI, Object Hovered events, or click with a controller on something.
 
@@ -411,9 +411,9 @@ private void DoSomethingOnStopHovering(OnStopHoveringObject info)
 }
 ```
 
-3. **Access static variables**: For ease of use, we set the currently hovered object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs), and provide a boolean as well to check if something is currently being Hovered. 
+3. **Access static variables**: For ease of use, we set the currently hovered object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) and in the [HoveringVariablesContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/Raycasting/Static_Class/HoveringVariablesContainer.cs), and provide a boolean as well to check if something is currently being Hovered. 
 
-_Warning_: You can as well only use those variables if the UseHoverFeature is set at true in the Inspector.
+_Warning_: You can only use the HoveringVariablesContainer variables if the UseHoverFeature is set at true in the VRRaycastAuthoring Inspector.
 
 For more info about how to "click" on objects, please check the [VR Clicker Section below](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-interactions).
 
@@ -425,7 +425,7 @@ The **VRRayCalculationsSystem** is calculating the Rays for VR. If the Device Lo
 
 On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera.
 
-The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are as well stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRSF).
+The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRSF).
 
 Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and will raise the three events presented above, with the corresponding parameters.
 
@@ -491,7 +491,7 @@ private void DoSomethingOnStopClicking(OnVRClickerStopClicking info)
 }
 ```
 
-3. **Access static variables**: For ease of use, we set the currently clicked object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs), and provide a boolean as well to check if something is currently being clicked. 
+3. **Access static variables**: For ease of use, we set the currently clicked object as static variables in the [VRClickerVariablesContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/master/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRClicker/Static_Class/VRClickerVariablesContainer.cs), and provide a boolean as well to check if something is currently being clicked. 
 
 
 ## How it works 
@@ -502,10 +502,7 @@ The [VRClickerAuthoring script](https://github.com/Jamy4000/VRSF_DOTS/blob/devel
 Once everything is setup correctly, the VRClicker Systems can start running: 
 1. **VRClickerStartClickingSystem**: This system wait until a _StartClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and check which object is currently being hit. It then raise the _OnVRClickerStartClicking_ event accordingly (raised as well when nothing is hit).
 2. **VRClickerIsClickingSystem**: This system is running as long as there's no _StartClickingEventComp_ or _StopClickingEventComp_ on the VRClicker Entity. When it's the case, the system is activated and check if the VRClicker is currently clicking (VRClicker.IsClicking, set in VRClickerStartClickingSystem and VRClickerStopClickingSystem). If the user is indeed clicking, we raise the _OnVRClickerIsClicking_ event (raised as well when nothing is hit).
-3. **VRClickerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [InteractionVariableContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) script.
-
-
-**WARNING** The value of the ClickedObject in _OnVRClickerStartClicking_ and _OnVRClickerIsClicking_, as well as the UnclickedObject in _OnVRClickerStopClicking_ events, will always be the same : If the user clicked on a cube first, and then move its laser around, pointing at something else, you will still get the cube as the currently clicked object.
+3. **VRClickerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [VRClickerVariablesContainer](https://github.com/Jamy4000/VRSF_DOTS/blob/develop/VRSF_DOTS/Assets/VRSF/Core/Scripts/VRClicker/Static_Class/VRClickerVariablesContainer.cs) script.
 
 
 
