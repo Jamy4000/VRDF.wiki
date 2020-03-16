@@ -40,7 +40,7 @@ Core Package Features
 
 <details> 
 <summary> 
-VRSF UI Extension
+[IN PROGRESS] VRSF UI Extension
 </summary>
 
   1. [VRSF UI Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension)
@@ -62,5 +62,25 @@ VRSF UI Extension
   9. [VR Handle Slider](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-handleslider)
 
   10. [VR Toggle](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-toggle)
+
+</details>
+
+
+<details> 
+<summary> 
+[IN PROGRESS] VRSF MoveAround Extension
+</summary>
+
+  1. [VRSF MoveAround Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension)
+
+  2. [Flying Mode](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#flying-mode)
+
+  3. [Linear Rotation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#linear-rotation)
+
+  4. [Non Linear Rotation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#non-linear-rotation)
+
+  5. [Step by Step Teleportation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#step-by-step-teleportation)
+
+  6. [Curve Teleporter](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#curve-teleporter)
 
 </details>
