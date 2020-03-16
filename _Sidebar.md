@@ -68,7 +68,7 @@ Core Package Features
 
 <details> 
 <summary> 
-[IN PROGRESS] VRSF MoveAround Extension
+[TODO] VRSF MoveAround Extension
 </summary>
 
   1. [VRSF MoveAround Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension)
@@ -82,5 +82,21 @@ Core Package Features
   5. [Step by Step Teleportation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#step-by-step-teleportation)
 
   6. [Curve Teleporter](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#curve-teleporter)
+
+</details>
+
+
+<details> 
+<summary> 
+[TODO] VRSF Mulitplayer Extension
+</summary>
+
+  1. [VRSF Multiplayer Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension)
+
+  2. [Setup](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension#setup)
+
+  3. [Lobby](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension#lobby)
+
+  4. [In Room](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension#in-room)
 
 </details>
