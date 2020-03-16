@@ -1,5 +1,4 @@
-The core package is the only one you need to use this framework. It contains some basic VR features, like an event handler for the controllers inputs, a Raycast system, a helper to generate Haptic on your controllers, and a fading effect. You can find in this page a description of all those features, and how to use them.
-
+// TODO Description
 
 
 # VR Button
