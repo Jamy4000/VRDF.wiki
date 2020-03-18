@@ -1,10 +1,10 @@
 **Sections List** 
 
-* [Home](https://github.com/Jamy4000/VRSF_DOTS/wiki)
+* [Home](https://github.com/Jamy4000/VRDF_DOTS/wiki)
 
-* [Setup VRSF](https://github.com/Jamy4000/VRSF_DOTS/wiki/Setup)
+* [Setup VRDF](https://github.com/Jamy4000/VRDF/wiki/Setup)
  
-* [Credits](https://github.com/Jamy4000/VRSF_DOTS/wiki/Credits)
+* [Credits](https://github.com/Jamy4000/VRDF/wiki/Credits)
 
 <details> 
 <summary> 
@@ -12,27 +12,27 @@ Core Package Features
 </summary>
 
 
-  1. [Core Package Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package)
+  1. [Core Package Description](https://github.com/Jamy4000/VRDF/wiki/Core-Package)
 
-  2. [What the Gullible is SetupVR ?](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#setupvr-and-friends)
+  2. [What the Gullible is SetupVR ?](https://github.com/Jamy4000/VRDF/wiki/Core-Package#setupvr-and-friends)
 
-  3. [VR Simulator for Super Lazinator](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-simulator)
+  3. [VR Simulator for Super Lazinator](https://github.com/Jamy4000/VRDF/wiki/Core-Package#vr-simulator)
 
-  4. [User Inputs on Controllers](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#user-input-controllers-button-action-choser-cbra)
+  4. [User Inputs on Controllers](https://github.com/Jamy4000/VRDF/wiki/Core-Package#user-input-controllers-button-action-choser-cbra)
 
-  5. [I want to see my hands !](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#controllers-model)
+  5. [I want to see my hands !](https://github.com/Jamy4000/VRDF/wiki/Core-Package#controllers-model)
 
-  6. [Fade to black](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#fading-effect)
+  6. [Fade to black](https://github.com/Jamy4000/VRDF/wiki/Core-Package#fading-effect)
 
-  7. [How fast is my hand going ?](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#hand-movements)
+  7. [How fast is my hand going ?](https://github.com/Jamy4000/VRDF/wiki/Core-Package#hand-movements)
 
-  8. [Playing with Controllers Vibration](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#haptic)
+  8. [Playing with Controllers Vibration](https://github.com/Jamy4000/VRDF/wiki/Core-Package#haptic)
 
-  9. [Raycasting in VR](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#raycasting)
+  9. [Raycasting in VR](https://github.com/Jamy4000/VRDF/wiki/Core-Package#raycasting)
 
-  10. [Click, click, click](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#vr-clicker)
+  10. [Click, click, click](https://github.com/Jamy4000/VRDF/wiki/Core-Package#vr-clicker)
 
-  11. [Lasers for Big Boy Parties](https://github.com/Jamy4000/VRSF_DOTS/wiki/Core-Package#laser-pointer)
+  11. [Lasers for Big Boy Parties](https://github.com/Jamy4000/VRDF/wiki/Core-Package#laser-pointer)
 
 
 </details>
@@ -40,63 +40,63 @@ Core Package Features
 
 <details> 
 <summary> 
-[IN PROGRESS] VRSF UI Extension
+[IN PROGRESS] VRDF UI Extension
 </summary>
 
-  1. [VRSF UI Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension)
+  1. [VRDF UI Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension)
 
-  2. [VR Button](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-button)
+  2. [VR Button](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-button)
 
-  3. [VR Dropdown](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-dropdown)
+  3. [VR Dropdown](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-dropdown)
 
-  4. [VR InputField](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-inputfield)
+  4. [VR InputField](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-inputfield)
 
-  5. [VR Keyboard](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-keyboard)
+  5. [VR Keyboard](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-keyboard)
 
-  6. [VR Scrollbar](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-scrollbar)
+  6. [VR Scrollbar](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-scrollbar)
 
-  7. [VR ScrollRect](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-scrollrect)
+  7. [VR ScrollRect](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-scrollrect)
 
-  8. [VR Autofill Slider](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-autofillslider)
+  8. [VR Autofill Slider](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-autofillslider)
 
-  9. [VR Handle Slider](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-handleslider)
+  9. [VR Handle Slider](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-handleslider)
 
-  10. [VR Toggle](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-UI-Extension#vr-toggle)
+  10. [VR Toggle](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension#vr-toggle)
 
 </details>
 
 
 <details> 
 <summary> 
-[TODO] VRSF MoveAround Extension
+[TODO] VRDF MoveAround Extension
 </summary>
 
-  1. [VRSF MoveAround Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension)
+  1. [VRDF MoveAround Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension)
 
-  2. [Flying Mode](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#flying-mode)
+  2. [Flying Mode](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension#flying-mode)
 
-  3. [Linear Rotation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#linear-rotation)
+  3. [Linear Rotation](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension#linear-rotation)
 
-  4. [Non Linear Rotation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#non-linear-rotation)
+  4. [Non Linear Rotation](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension#non-linear-rotation)
 
-  5. [Step by Step Teleportation](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#step-by-step-teleportation)
+  5. [Step by Step Teleportation](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension#step-by-step-teleportation)
 
-  6. [Curve Teleporter](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-MoveAround-Extension#curve-teleporter)
+  6. [Curve Teleporter](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension#curve-teleporter)
 
 </details>
 
 
 <details> 
 <summary> 
-[TODO] VRSF Mulitplayer Extension
+[TODO] VRDF Mulitplayer Extension
 </summary>
 
-  1. [VRSF Multiplayer Description](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension)
+  1. [VRDF Multiplayer Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension)
 
-  2. [Setup](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension#setup)
+  2. [Setup](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#setup)
 
-  3. [Lobby](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension#lobby)
+  3. [Lobby](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#lobby)
 
-  4. [In Room](https://github.com/Jamy4000/VRSF_DOTS/wiki/VRSF-Multiplayer-Extension#in-room)
+  4. [In Room](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#in-room)
 
 </details>
