@@ -5,14 +5,14 @@ The core package is the only one you need to use this framework. It contains som
 ## What is that ?
 SetupVR is the base GameObject you're going to need to use VR with this Framework. You can add it to your Scene by right clicking in your Scene > VRDF > Add SetupVR to Scene. Only one instance is required.
 
-![Add SetupVR](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/SetupVR/AddSetupVRToScene.png)
+![Add SetupVR](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/SetupVR/AddSetupVRToScene.png)
 
 
 It contains 4 scripts:
-* _[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs)_: Fetch the current connected device and setup everything in static variables ([VRDF_Components](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Static_Class/VRDF_Components.cs)). When done, raise the event OnSetupVRReady.
-* _[VRObjectsAuthoring](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs)_: Assign the scene's references of the VR Objects (CameraRig, Controllers, VRCamera, FloorOffset) to [VRDF_Components'](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Static_Class/VRDF_Components.cs) variables.
-* _[SimulatorMovementsAuthoring](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SimulatorMovements/Authoring/SimulatorMovementsAuthoring.cs)_: Create the entity to move the user in the scene with arrows or WASD when using the simulator. If the user use a VR Device, this script is destroyed without creating any entity.
-* _[SimulatorRotationAuthoring](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SimulatorMovements/Authoring/SimulatorRotationAuthoring.cs)_: Create the entity to rotate the user in the scene with the Right Click when using the simulator. If the user use a VR Device, this script is destroyed without creating any entity.
+* _[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs)_: Fetch the current connected device and setup everything in static variables ([VRDF_Components](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Static_Class/VRDF_Components.cs)). When done, raise the event OnSetupVRReady.
+* _[VRObjectsAuthoring](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs)_: Assign the scene's references of the VR Objects (CameraRig, Controllers, VRCamera, FloorOffset) to [VRDF_Components'](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Static_Class/VRDF_Components.cs) variables.
+* _[SimulatorMovementsAuthoring](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SimulatorMovements/Authoring/SimulatorMovementsAuthoring.cs)_: Create the entity to move the user in the scene with arrows or WASD when using the simulator. If the user use a VR Device, this script is destroyed without creating any entity.
+* _[SimulatorRotationAuthoring](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SimulatorMovements/Authoring/SimulatorRotationAuthoring.cs)_: Create the entity to rotate the user in the scene with the Right Click when using the simulator. If the user use a VR Device, this script is destroyed without creating any entity.
 
 
 The SetupVR Object is Destroyed on Start, once the setup is completely done and the CameraRig object is unparented. 
@@ -23,7 +23,7 @@ SetupVR contains a few children, each one following the current VR setup for all
 * _RightController_: The object tracking the Right controller in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRDF_Components.RightController** once VRDF is Setup.
 * _VRCamera_: The object tracking the user's head in space. We use for this the TrackedPoseDriver provided by Unity. You can get a reference to this object by doing **VRDF_Components.VRCamera** once VRDF is Setup.
 
-![SetupVR and Friends](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
+![SetupVR and Friends](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/SetupVR/SetupVRAndFriends.png)
 
 
 ## How to use 
@@ -31,9 +31,9 @@ Just place it in your scene and everything will be setup automatically. If you w
 
 
 ## How it works 
-[VRObjectsAuthoring](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs) is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
+[VRObjectsAuthoring](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Components/VRObjectsAuthoring.cs) is checking that the references to the VR Objects listed above are correct on Awake. If not, we try to fetch it using tags.
 
-[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs) is checking which headset is connected, and load the requested SDK on Start. 
+[DeviceToLoadAuthoring](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Components/DeviceToLoadAuthoring.cs) is checking which headset is connected, and load the requested SDK on Start. 
 Once those two scripts are done, we fire a new event (**OnSetupVRReady**), set **VRDF_Component.SetupVRIsReady** to true, and destroy the SetupVR Object as it's not needed anymore (CameraRig is put at the root of the scene once the setup is done).
 
 You can check if the setup is done using those lines of code : 
@@ -70,7 +70,7 @@ private void YourCallbackMethod(OnSetupVRReady _)
 
 
 ## Utils
-You can check the class [VRDF_Components](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/SetupVR/Static_Class/VRDF_Components.cs) for some helpful methods, like how to set the user's position by moving the CameraRig using the VRCamera's position offset.
+You can check the class [VRDF_Components](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/SetupVR/Static_Class/VRDF_Components.cs) for some helpful methods, like how to set the user's position by moving the CameraRig using the VRCamera's position offset.
 
 
 
@@ -92,7 +92,7 @@ A few other parameters (speed, acceleration, ...) are available on the script, j
 If you don't want to move using the user inputs, just remove the SimulatorMovementsAuthoring component. 
 
 ### Simulator Rotation Authoring
-If you want to use another key than the Right Click for the Simulator Rotation, you need to change the code as it's a Hard Coded feature. The script is called [SimulatorRotator.cs](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/Simulator/Movements/Systems/SimulatorRotator.cs) and is situated under the Assets/VRDF/Core/Scripts/Simulator/Movements folder.
+If you want to use another key than the Right Click for the Simulator Rotation, you need to change the code as it's a Hard Coded feature. The script is called [SimulatorRotator.cs](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/Simulator/Movements/Systems/SimulatorRotator.cs) and is situated under the Assets/VRDF/Core/Scripts/Simulator/Movements folder.
 
 A few other parameters (speed, acceleration, ...) are available on the script, just check it under the SimulatorRotationAuthoring component placed on SetupVR.
 
@@ -122,7 +122,7 @@ If a key/mouse button goes up, we add a StopClickingEventComp or a StopTouchingE
 
 
 
-# User Input: [Controllers Button Action Choser (CBRA)](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/CBRA/Components/ControllersButtonResponseAssigner.cs)
+# User Input: [Controllers Button Action Choser (CBRA)](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/CBRA/Components/ControllersButtonResponseAssigner.cs)
 
 
 ## What is that ?
@@ -132,25 +132,25 @@ The CBRA component help you setup Event Listeners to a user clicking on one of t
 ## How to use 
 All you need to do is place a CBRA Component in your scene (Hierarchy > Right Click > VRDF > Utils > Add CBRA Object) and setup the required parameters in the VRInteractionsAuthoring script. 
 
-![CBRA Setup](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/CBRA/AddCBRAToScene.png)
+![CBRA Setup](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/CBRA/AddCBRAToScene.png)
 
-![VRInteractions](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/CBRA/VRInteractionAuthoringExample.png)
+![VRInteractions](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/CBRA/VRInteractionAuthoringExample.png)
 
 Once you're done, no error should be shown in the VRInteractionsAuthoring Inspector, and you can now setup the responses. 
 To do that, look at the bottom part of the CBRA Component, and check the box "Display UnityEvents for Click/Touch Events". 
 You should now see all the UnityEvents you asked for in the inspector.
 
-![CBRA Events Example](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/CBRA/CBRA_Events.png)
+![CBRA Events Example](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/CBRA/CBRA_Events.png)
 
 **WARNING**: The CBRA Object WILL BE DESTROYED WHEN SETUP. Be sure to place nothing as children of this object, and to put the script containing the response to the UnityEvents on another GameObject.
  
 
 ## How it works 
-The CBRA Systems are build on top of [the VRDF Input System](https://github.com/Jamy4000/VRDF/tree/develop/VRDF/Assets/VRDF/Core/Scripts/Inputs). We create a new Entity containing the BaseInputCapture, a Hand Tag (LeftHand or RightHand), a specific Button Tag, a CBRA Tag, and a ControllersInteractionType. On top of that, we add all of the UnityEvents Responses to [DelegateHolder Dictionaries](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/CBRA/Static_Class/CBRADelegatesHolder.cs), so all system can get them at any moment and raise them when necessary.
+The CBRA Systems are build on top of [the VRDF Input System](https://github.com/Jamy4000/VRDF/tree/develop/Assets/VRDF/Core/Scripts/Inputs). We create a new Entity containing the BaseInputCapture, a Hand Tag (LeftHand or RightHand), a specific Button Tag, a CBRA Tag, and a ControllersInteractionType. On top of that, we add all of the UnityEvents Responses to [DelegateHolder Dictionaries](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/CBRA/Static_Class/CBRADelegatesHolder.cs), so all system can get them at any moment and raise them when necessary.
 
 When the Input Systems notice an activity from the User, it adds a StartTouchingComponent or StartClickingComponent to the entity (depending on the interaction type specified in the VRInteractionsAuthoring). 
 
-The CBRAStartClickingSystem / CBRAStartTouchingSystem are then activated, as an entity is matching their filter. They check which entities match the type of interaction using the Interaction Component they have ([Full list here](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/Enums/EControllersButton.cs)), and check as well if the corresponding Action Dictionary in CBRADelegatesHolder has this entity as key. If so, it means there's at least one Listener to this interaction, so we raise the event. 
+The CBRAStartClickingSystem / CBRAStartTouchingSystem are then activated, as an entity is matching their filter. They check which entities match the type of interaction using the Interaction Component they have ([Full list here](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/Enums/EControllersButton.cs)), and check as well if the corresponding Action Dictionary in CBRADelegatesHolder has this entity as key. If so, it means there's at least one Listener to this interaction, so we raise the event. 
 
 The IsClicking/IsTouching Systems and StopTouching/StopClicking Systems work exactly the same, except that IsClicking/IsTouching Systems are running as long as the entity's component BaseInputCapture has its corresponding bool (IsClicking/IsTouching) set at true.
 
@@ -160,13 +160,13 @@ The IsClicking/IsTouching Systems and StopTouching/StopClicking Systems work exa
 ## What is that ?
 This feature help you instantiate a specific mesh for each controller based on the Hand provided in the Inspector. You can yourself set specific meshes and position/rotation offset depending on the VR Device loaded, all you need to do is modify the ControllersMeshLister VRControllers list in the Inspector.
 
-![Add Controller to Hierarchy](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/Controllers/RightControllerExample.png)
+![Add Controller to Hierarchy](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/Controllers/RightControllerExample.png)
 
 
 ## How to use 
 Right Click in your Hierarchy > VRDF > Controllers > Right / Left Controllers depending on the Hand you want to set. 
 
-![Add Controller to Hierarchy](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/Controllers/AddControllerToHierarchy.png)
+![Add Controller to Hierarchy](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/Controllers/AddControllerToHierarchy.png)
 
 If you want to parent the generated prefab to the same parent as the newly generated ControllerModel prefab, just set the Hand in the ControllersMeshAuthoring to None. If you let it at Right or Left Hand, it will use the Right / Left Hand placed under CameraRig/FloorOffset as parent.
 
@@ -185,7 +185,7 @@ The fading effect is a feature often seen in Video Games letting you create a bl
 ### Add in your Scene
 First of all, place a CameraFade component in your scene using the VRDF menu in Hierarchy (Right Click in Hierarchy > VRDF > Utils > Add Camera Fader).
 
-![Add Camera Fader to Scene](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/FadingEffect/AddCameraFaderToScene.png)
+![Add Camera Fader to Scene](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/FadingEffect/AddCameraFaderToScene.png)
 
 The newly created gameObject should automatically be placed under the first available camera in your scene. 
 
@@ -200,12 +200,12 @@ You then have the possibility to modify a few variables, here's the description 
 * _FadeInOnSetupVRReady_: Should the screen be black on Start and fade in after the timer as reached TimeBeforeFirstFadeIn seconds (see below). If set at false, the scene will be visible as soon as SetupVR is ready (on Start()).
 * _TimeBeforeFirstFadeIn_: The time we should wait before start to fade in once SetupVR is done. Only visible when FadeInOnSetupVRReady is set at true.
 
-![Camera Fade Authoring](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/FadingEffect/CameraFadeAuthoringParameters.png)
+![Camera Fade Authoring](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/FadingEffect/CameraFadeAuthoringParameters.png)
 
 ### Call Fading effect from code
 You can use this feature from within your code by calling one of those two events:
 
-* **[StartFadingOutEvent](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Events/StartFadingOutEvent.cs)**: This will launch a Fading Out effect (Transparent to Black). Two parameters are available:
+* **[StartFadingOutEvent](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Events/StartFadingOutEvent.cs)**: This will launch a Fading Out effect (Transparent to Black). Two parameters are available:
 1. You can chose if, after the fade out is done, we should automatically start to fade in. Its base value is set to true, you only need to change the shouldFadeInWhenDone to false if you want a simple fade out (upon loading a new scene with a new SetupVR and CameraFader in it for example).
 2. You can override the fading speed specify in the editor by changing the default value of speedOverride in the event parameters. This value will be given as well to the next StartFadingInEvent if shouldFadeInWhenDone is set at true.
 
@@ -219,7 +219,7 @@ private void CallFadingOut()
 }
 ```
 
-* **[StartFadingInEvent](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Events/StartFadingInEvent.cs)**: This will launch a Fading In effect (Black to Transparent). You can override the fading speed specify in the editor by changing the default value of speedOverride in the event parameters.
+* **[StartFadingInEvent](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Events/StartFadingInEvent.cs)**: This will launch a Fading In effect (Black to Transparent). You can override the fading speed specify in the editor by changing the default value of speedOverride in the event parameters.
 
 ```c#
 private void CallFadingIn() 
@@ -234,7 +234,7 @@ private void CallFadingIn()
 ### Check when the Fading effect is done
 You may want to perform some action when one of the Fading effect is done (for example: Teleport a user to some place else once the Fading Out is done, and before Fading In start). To do this, two events are at your disposal for you to listen to:
 
-* **[OnFadingOutEndedEvent](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Events/OnFadingOutEndedEvent.cs)**: This event is raised as soon as the Fading Out event is done, and the user's screen is completely black. Here's how to listen to it and perform whatever you want:
+* **[OnFadingOutEndedEvent](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Events/OnFadingOutEndedEvent.cs)**: This event is raised as soon as the Fading Out event is done, and the user's screen is completely black. Here's how to listen to it and perform whatever you want:
 
 ```c#
 private void Awake() 
@@ -255,7 +255,7 @@ private void YourCallbackMethod(OnFadingOutEndedEvent _)
 }
 ```
 
-* **[OnFadingInEndedEvent](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Events/OnFadingInEndedEvent.cs)**: As for the OnFadingOutEndedEvent, this event is raised as soon as the Fading In event is done, and the user's screen is completely visible. Here's how to listen to it and perform whatever you want:
+* **[OnFadingInEndedEvent](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Events/OnFadingInEndedEvent.cs)**: As for the OnFadingOutEndedEvent, this event is raised as soon as the Fading In event is done, and the user's screen is completely visible. Here's how to listen to it and perform whatever you want:
 
 ```c#
 private void Awake() 
@@ -278,17 +278,17 @@ private void YourCallbackMethod(OnFadingInEndedEvent_)
 
 
 ## How it works 
-The [CameraFadeAuthoring](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Components/CameraFadeAuthoring.cs) script is creating a new entity based on the PlanePrefab provided in the parameter. As this prefab has a MeshRenderer, the entity will as well have a MeshRenderer component provided by the Hybrid Renderer package (that's actually the only reason we need this package in VRDF). 
+The [CameraFadeAuthoring](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Components/CameraFadeAuthoring.cs) script is creating a new entity based on the PlanePrefab provided in the parameter. As this prefab has a MeshRenderer, the entity will as well have a MeshRenderer component provided by the Hybrid Renderer package (that's actually the only reason we need this package in VRDF). 
 
-This entity will always be placed in front of the User's eyes (Camera) thanks to the [CameraFadeTransformationSystem](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeTransformationSystem.cs). This system as a reference to the VRDF_Components.VRCamera (or to the MainCamera if VRDF_Components.VRCamera is null) and place the plane 0.3 meter in front of it.
+This entity will always be placed in front of the User's eyes (Camera) thanks to the [CameraFadeTransformationSystem](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeTransformationSystem.cs). This system as a reference to the VRDF_Components.VRCamera (or to the MainCamera if VRDF_Components.VRCamera is null) and place the plane 0.3 meter in front of it.
 
-The [CameraFadeInSystem](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeInSystem.cs) and [CameraFadeOutSystem](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeOutSystem.cs) are taking care of adding the required Components to the entity so the [CameraFadeSystem](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeSystem.cs) can modify the alpha of the plane's material accordingly. When one of the StartFading event is raise, those sytems either add a [CameraFadeIn](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Components/CameraFadeIn.cs) or a [CameraFadeOut](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Components/CameraFadeOut.cs) component (which are basically tags) to the entity.
+The [CameraFadeInSystem](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeInSystem.cs) and [CameraFadeOutSystem](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeOutSystem.cs) are taking care of adding the required Components to the entity so the [CameraFadeSystem](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeSystem.cs) can modify the alpha of the plane's material accordingly. When one of the StartFading event is raise, those sytems either add a [CameraFadeIn](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Components/CameraFadeIn.cs) or a [CameraFadeOut](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Components/CameraFadeOut.cs) component (which are basically tags) to the entity.
 
 The CameraFadeSystem listen to those event as well to set the alpha of the plane to 1.0f (opaque) or 0.0f (transparent) respectively for the CameraFadeIn and the CameraFadeOut Events.
 
 One frame later, in the OnUpdate method, as we have now an entity containing the CameraFadeIn or CameraFadeOut component, the CameraFadeSystem can run and set the alpha going up or down accordingly.
 
-The last system used is the [CameraFadeOnSetupVRReadySystem](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeOnSetupVRReadySystem.cs). This one is only used when the FadeInOnSetupVRReady is set to true in the editor. It calculates since when SetupVR is ready, and raise the StartFadingInEvent when the timer is above the time specified in TimeBeforeFirstFadeIn.
+The last system used is the [CameraFadeOnSetupVRReadySystem](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/FadingEffect/Systems/CameraFadeOnSetupVRReadySystem.cs). This one is only used when the FadeInOnSetupVRReady is set to true in the editor. It calculates since when SetupVR is ready, and raise the StartFadingInEvent when the timer is above the time specified in TimeBeforeFirstFadeIn.
 
 
 
@@ -296,14 +296,14 @@ The last system used is the [CameraFadeOnSetupVRReadySystem](https://github.com/
 ## What is that ?
 This script is one of the only one that wasn't refactored to ECS, for ease-of-use purposes. 
 
-![Add Hand Velocity detector](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/HandMovements/AddComponent.png)
+![Add Hand Velocity detector](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/HandMovements/AddComponent.png)
 
 It provides a basic code to detect the Velocity and Angular Velocity of the user's controllers. 
 
 ## How to use 
 Simply place the HandVelocityDetector component on whichever object you desire, it doesn't matter. 
 
-![Hand Velocity Detector](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Wiki_Resources/CorePackage/HandMovements/HandVelocityDetectorParameters.png)
+![Hand Velocity Detector](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/CorePackage/HandMovements/HandVelocityDetectorParameters.png)
 
 Chose the hand you want to check using the provided boolean (Is Left Hand). You can then access two public variables by referencing the script, HandVelocity and HandAngularVelocity.
 
@@ -411,7 +411,7 @@ private void DoSomethingOnStopHovering(OnStopHoveringObject info)
 }
 ```
 
-3. **Access static variables**: For ease of use, we set the currently hovered object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) and in the [HoveringVariablesContainer](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/Raycasting/Static_Class/HoveringVariablesContainer.cs), and provide a boolean as well to check if something is currently being Hovered. 
+3. **Access static variables**: For ease of use, we set the currently hovered object as static variables in the [InteractionVariableContainer](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/VRInteractions/Static_Class/InteractionVariableContainer.cs) and in the [HoveringVariablesContainer](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/Raycasting/Static_Class/HoveringVariablesContainer.cs), and provide a boolean as well to check if something is currently being Hovered. 
 
 _Warning_: You can only use the HoveringVariablesContainer variables if the UseHoverFeature is set at true in the VRRaycastAuthoring Inspector.
 
@@ -425,7 +425,7 @@ The **VRRayCalculationsSystem** is calculating the Rays for VR. If the Device Lo
 
 On the other side, the **SimulatorRayCalculationsSystem** is only used for when we use a Simulator. If the VRRaycastOrigin has an origin of LEFT_HAND or RIGHT_HAND, we check the position of the mouse on the screen. If the origin is the CAMERA, we use a forward vector from the MainCamera.
 
-The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRDF).
+The **RaycastHitCalculationsSystem** is calculating, based on the rays provided in the two other systems, the hits that can be generated. The result are stored in the VRRaycastOutputs, in [the RaycastHitVariable](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/Raycasting/Components/RaycastHitVariable.cs) (custom struct created for VRDF).
 
 Finally, if we use a Hover feature, the **VRHoveringSystem** is then running and will raise the three events presented above, with the corresponding parameters.
 
@@ -491,18 +491,18 @@ private void DoSomethingOnStopClicking(OnVRClickerStopClicking info)
 }
 ```
 
-3. **Access static variables**: For ease of use, we set the currently clicked object as static variables in the [VRClickerVariablesContainer](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Core/Scripts/VRClicker/Static_Class/VRClickerVariablesContainer.cs), and provide a boolean as well to check if something is currently being clicked. 
+3. **Access static variables**: For ease of use, we set the currently clicked object as static variables in the [VRClickerVariablesContainer](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Core/Scripts/VRClicker/Static_Class/VRClickerVariablesContainer.cs), and provide a boolean as well to check if something is currently being clicked. 
 
 
 ## How it works 
 The VR Clicker Sytems is basically a layer build on top of the VRRaycast System, the VR Inputs System and the VR Interactions Systems. It works kind of like the CBRA System, but using raycast to check which object is clicked.
 
-The [VRClickerAuthoring script](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/VRClicker/Authoring/VRClickerAuthoring.cs) has a unique method, _AddPointerClickComponents_, called from the VRRaycastAuthoring. This method takes the entity created in the VRRaycastAuthoring script and add the VRClicker component on it, as well as the VR Interactions components using the [InteractionSetupHelper.SetupInteractions](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/VRInteractions/Static_Class/InteractionSetupHelper.cs) method.
+The [VRClickerAuthoring script](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/VRClicker/Authoring/VRClickerAuthoring.cs) has a unique method, _AddPointerClickComponents_, called from the VRRaycastAuthoring. This method takes the entity created in the VRRaycastAuthoring script and add the VRClicker component on it, as well as the VR Interactions components using the [InteractionSetupHelper.SetupInteractions](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/VRInteractions/Static_Class/InteractionSetupHelper.cs) method.
 
 Once everything is setup correctly, the VRClicker Systems can start running: 
 1. **VRClickerStartClickingSystem**: This system wait until a _StartClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and check which object is currently being hit. It then raise the _OnVRClickerStartClicking_ event accordingly (raised as well when nothing is hit).
 2. **VRClickerIsClickingSystem**: This system is running as long as there's no _StartClickingEventComp_ or _StopClickingEventComp_ on the VRClicker Entity. When it's the case, the system is activated and check if the VRClicker is currently clicking (VRClicker.IsClicking, set in VRClickerStartClickingSystem and VRClickerStopClickingSystem). If the user is indeed clicking, we raise the _OnVRClickerIsClicking_ event (raised as well when nothing is hit).
-3. **VRClickerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [VRClickerVariablesContainer](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Core/Scripts/VRClicker/Static_Class/VRClickerVariablesContainer.cs) script.
+3. **VRClickerStopClickingSystem**: This system wait until a _StopClickingEventComp_ is added to the VRClicker Entity (from the Input Systems). When it's the case, the system is activated and simply raise the _OnVRClickerStopClicking_ event using the currently cached object in the [VRClickerVariablesContainer](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Core/Scripts/VRClicker/Static_Class/VRClickerVariablesContainer.cs) script.
 
 
 
