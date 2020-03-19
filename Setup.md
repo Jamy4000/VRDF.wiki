@@ -40,7 +40,7 @@ To use the multiplayer features, please follow [the HOW TO list](https://github.
 1. Create a new Empty project using Unity 2019.3.x or Higher (Check the [Releases Page](https://github.com/Jamy4000/VRDF/releases) for specific Unity Version)
 2. Import the different packages and setup the stuffs listed in the Requirements and Third Party Softwares above.
 4. Import [the VRDF_Core package](https://github.com/Jamy4000/VRDF/releases)
-5. Import the other [VRDF extension packages](https://github.com/Jamy4000/VRDF/releases) you need (Move Around (for Teleport, Flying Mode, or Rotation features), UI (for a full Unity UI Components usable in VR) or Multiplayer)
+5. Import the other [VRDF extension packages](https://github.com/Jamy4000/VRDF/releases) you need ([Move Around](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension), [UI](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension) or [Multiplayer](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension))
 6. Go to Edit > ProjectSettings > Input and use the Preset button on the top right corner to set the Inputs Keys using the preset included in the Core Package from VRDF
 7. Go to Edit > Player > Project Settings > XR Settings and tick the "Virtual Reality Supported" checkbox
 8. Add the Oculus SDK, OpenVR SDK, and None (for the Simulator)
