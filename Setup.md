@@ -31,19 +31,19 @@ If you need to build for a mobile platform, you need as well to download the And
 - **Scripting Runtime Version** : This one is normally set by default in the last versions of Unity, but we never know :  still in the Player Settings Window, go to the Other Settings tab and set the Scripting Runtime version to .NET 4.x Equivalent.
 
 ## Multiplayer Setup
-To use the multiplayer features, please follow [the HOW TO list](https://github.com/Jamy4000/VRDF/blob/master/VRDF/Assets/VRDF/Multiplayer/HOW_TO_Multi.md) created for this purpose.
+To use the multiplayer features, please follow [the HOW TO list](https://github.com/Jamy4000/VRDF/blob/develop/VRDF/Assets/VRDF/Multiplayer/HOW_TO_Multi.md) created for this purpose.
 
 
 
 # Basic Setup
 
-1. Create a new Empty project using Unity 2019.3.x
-2. Import the different packages and setup the stuffs listed above
-4. Import the VRDF_Core package
-5. Import the other VRDF extension packages you need (Move Around -for Teleport, Flying Mode, or Rotation features-, UI -for a full Unity UI Components usable in VR- or Gaze)
+1. Create a new Empty project using Unity 2019.3.x or Higher (Check the [Releases Page](https://github.com/Jamy4000/VRDF/releases) for specific Unity Version)
+2. Import the different packages and setup the stuffs listed in the Requirements and Third Party Softwares above.
+4. Import [the VRDF_Core package](https://github.com/Jamy4000/VRDF/releases)
+5. Import the other [VRDF extension packages](https://github.com/Jamy4000/VRDF/releases) you need (Move Around (for Teleport, Flying Mode, or Rotation features), UI (for a full Unity UI Components usable in VR) or Multiplayer)
 6. Go to Edit > ProjectSettings > Input and use the Preset button on the top right corner to set the Inputs Keys using the preset included in the Core Package from VRDF
-7. Go to Edit > Player > Project Settings > XR Settings and tick the Virtual Reality Supported checkbox
-8. Add, in this order, the Oculus SDK, OpenVR SDK, and None (For the Simulator)
+7. Go to Edit > Player > Project Settings > XR Settings and tick the "Virtual Reality Supported" checkbox
+8. Add the Oculus SDK, OpenVR SDK, and None (for the Simulator)
 9. Add SetupVR in your scene (Right click in Scene View > VRDF > Add SetupVR in Scene)
-10. Set the Start Position of your CameraRig using the CameraRig object
+10. Set the Start Position of your player by changing the transform of the CameraRig object
 11. You should be good to go !
