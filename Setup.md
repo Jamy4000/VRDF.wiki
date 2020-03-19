@@ -11,17 +11,17 @@ This page is dedicated to the setup of the package in your project. Please be su
 For Unity, you need to download Unity **2019.3 or later**, as it's required to be able to use the new Unity DOTS packages.
 
 ## Main Packages
-To use this Framework, you gonna need the following stuffs :
+To use this Framework, you gonna need the following Unity Packages. For the different versions, please check the [Release Page](https://github.com/Jamy4000/VRDF/releases), as I'm updating the Framework depending on the Unity packages versions:
 - **The XR Legacy Input Helpers** : You can find it in the Package Manager from Unity (in Unity, Tab Window > Package Manager, in the Packages Window click on All Packages > XR Legacy Input Helpers > Install).
-- **The Last Entities Package, preview.11 - 0.5.1 for now** : You can find it in the Package Manager from Unity (in Unity, Tab Window > Package Manager, in the Packages Window click on Advanced > Show Preview Packages, and then : All Packages > Entities > Install). I'm trying to update the code as soon as Unity update this package as well.
-- **The Last Hybrid Renderer Package, preview.11 - 0.3.3 for now** : You can find it in the Package Manager from Unity (in Unity, Tab Window > Package Manager, in the Packages Window click on Advanced > Show Preview Packages, and then : All Packages > Hybrid Renderer > Install). I'm trying to update the code as soon as Unity update this package, as it's still in preview.
+- **The Last Entities Package** : You can find it in the Package Manager from Unity (in Unity, Tab Window > Package Manager, in the Packages Window click on Advanced > Show Preview Packages, and then : All Packages > Entities > Install). I'm trying to update the code as soon as Unity update this package as well.
+- **The Last Hybrid Renderer Package** : You can find it in the Package Manager from Unity (in Unity, Tab Window > Package Manager, in the Packages Window click on Advanced > Show Preview Packages, and then : All Packages > Hybrid Renderer > Install). I'm trying to update the code as soon as Unity update this package, as it's still in preview.
 - **OPTIONAL : TextMesh Pro** : Only if you want to use the VR UI Extension. You can find it in the Package Manager from Unity (in Unity, Tab Window > Package Manager, in the Packages Window click on All Packages > TextMesh Pro > Install).
 
 ## VR Packages
 You still need to import some VR Packages, depending on your needs, to use this framework. Those are found in the Package Manager from Unity :
 - **Oculus (Desktop)** : If you want to use the Rift or Rift S Support
 - **Oculus (Android)** : If you want to use the Oculus Go, Gear VR or Oculus Quest Support
-- **OpenVR (Desktop)** : If you want to use the HTC Vive, HTC Focus or WMR Headsets (**WARNING :** MODELS FOR FOCUS CONTROLLERS ARE NOT PROVIDED)
+- **OpenVR (Desktop)** : If you want to use the HTC Vive, HTC Focus or WMR Headsets (**WARNING :** MODELS FOR HTC FOCUS CONTROLLERS ARE NOT PROVIDED)
 
 ### Oculus GO, Oculus Quest, Gear VR and HTC Focus Specifities
 If you need to build for a mobile platform, you need as well to download the Android Building support (File > Build Settings > Android) and to switch the platform to Android.
