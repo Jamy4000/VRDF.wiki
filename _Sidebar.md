@@ -8,7 +8,7 @@
 
 <details> 
 <summary> 
-Core Package Features
+**Core Package Features**
 </summary>
 
 
@@ -40,7 +40,7 @@ Core Package Features
 
 <details> 
 <summary> 
-[IN PROGRESS] VRDF UI Extension
+**_[IN PROGRESS]_ VRDF UI Extension**
 </summary>
 
   1. [VRDF UI Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-UI-Extension)
@@ -68,7 +68,7 @@ Core Package Features
 
 <details> 
 <summary> 
-[TODO] VRDF MoveAround Extension
+**_[TODO]_ VRDF MoveAround Extension**
 </summary>
 
   1. [VRDF MoveAround Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension)
@@ -88,7 +88,7 @@ Core Package Features
 
 <details> 
 <summary> 
-[TODO] VRDF Mulitplayer Extension
+**_[IN PROGRESS]_ VRDF Mulitplayer Extension**
 </summary>
 
   1. [VRDF Multiplayer Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension)
