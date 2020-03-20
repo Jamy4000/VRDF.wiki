@@ -7,7 +7,7 @@ It aims to ease the use of Virtual Reality in a project, and to have a lightweig
 There's still a couple of Systems using MonoBehaviours during PlayMode (Example : the LaserLengthSetter and the LaserWidthSetter, the VR UI Extension, ...), and by that I mean that they're not used to setup any Entity. 
 Those cases are rare, but are most of the time used to link an Event Callback to a Unity Component that is still not implemented in ECS (Example : Unity's LineRenderer used to display the LaserPointer).
 
-If you have any in question on how to use this project, I'll be glad to answer you, [just send me an email](arnaudbriche1994@gmail.com) ! :)
+If you have any in question on how to use this project, I'll be glad to answer you, simply send me an email at arnaudbriche1994@gmail.com ! :)
 
 
 ## Description
