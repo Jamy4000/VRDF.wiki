@@ -31,7 +31,7 @@ If you need to build for a mobile platform, you need as well to download the And
 - **Scripting Runtime Version** : This one is normally set by default in the last versions of Unity, but we never know :  still in the Player Settings Window, go to the Other Settings tab and set the Scripting Runtime version to .NET 4.x Equivalent.
 
 ## Multiplayer Setup
-To use the multiplayer features, please follow [the HOW TO list](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/HOW_TO_Multi.md) created for this purpose.
+To use the multiplayer features, please follow [the dedicated Wiki page](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension) created for this purpose.
 
 
 
