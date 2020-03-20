@@ -62,7 +62,7 @@ So now, here's the Step-by-step guide on how to create a connected scene for you
 * **VRDFMultiplayerGameManager:** Check if the player is correctly connected on start, and display some stuffs in the console for debug purposes.
 * **VRDFPlayerInstantiater:** Instantiate the players (in DontDestroyOnLoad, Photon requirement) when they are entering the room.
 
-For more info, [check the doc !](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension)
+For more info, check the rest of the documentation below !
 
 6. Setup the parameters in the newly created Game Manager (Lobby Scene and Multiplayer Scene names)
 
@@ -107,7 +107,7 @@ Aaaaand that's it ! Just enter playmode from your Lobby scene, and enjoy Multipl
 
 I've created a diagram to help you vizualise the worklow of all callbacks and called method, as it may be a bit confusing when you first try to use Photon, hope that helps ! :)
 
-![VRDF Multiplayer Connection Workflow](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/MultiplayerPackage/VRDF Multiplayer Connection Workflow.png)
+![VRDF Multiplayer Connection Workflow](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/MultiplayerPackage/VRDFMultiplayerConnectionWorkflow.png)
 
 
 
