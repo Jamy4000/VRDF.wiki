@@ -37,24 +37,26 @@ And that's it for Photon! You may need to redo the step 3 to 6 when you clone yo
 
 
 And everything is now ready for you to create your Multiplayer Environment! 
-The next Steps below are here to help you understand what you exactly need to create a Lobby and a Multiplayer Scene with VRDF. You can skip those by simply copying the two scenes found in the Assets/VRDF/Multiplayer/Samples/Scenes folder.
-**WARNING : Don't forget to add those scenes to the list of scenes in the Build Settings and to setup the following parameters:** 
-- in the Lobby Scene, set the correct MultiplayerScene parameter in the BasicVRLobbyConnectionManager script,
+
+The next steps are here to help you understand what you exactly need to create a connection with the Server and a Multiplayer Scene with VRDF. You can skip those by simply copying the Assets/VRDF/Multiplayer/Samples/Scenes folder.
+
+**WARNING : Don't forget to add the scenes in the Sample folder to the list of scenes in the Build Settings and to setup the following parameters:** 
+- in the Lobby Scene, set the correct MultiplayerSceneName parameter in the VRDFConnectionManager script,
 - in the MultiplayerScene, set the correct LobbySceneName parameter in the VRDFMultiplayerGameManager script.
 
 
 
 ## Third Part: Multiplayer Scene Setup
-The Multiplayer Scene will be the one in which all your player are gonna meet. You can of course create multiple, conencted scenes for that, but you shouldn't load them locally if you want to change from one to another (fo example, from the Waiting Room to the First Level). 
+The Multiplayer Scene will be the one in which all your player are gonna meet. You can of course create multiple connected scenes (for example, a waiting room and a Main Game Scenes), but **you should NEVER load them locally** if the PhotonNetwork.AutomaticallySyncScene boolean is at true (default value).
 
-To do so, I encourage you to check the [PhotonNetwork Documentation](https://doc.photonengine.com/en-us/pun/current/demos-and-tutorials/pun-basics-tutorial/gamemanager-levels/); it's a bit unclear sometimes, but basically you only want your Master Client to load the current Active Scene by calling PhotonNetwork.LoadLevel(NameOfScene), as Photon will take care of loading this scene for all your players (you can check the [PhotonNetwork.automaticallySyncScene parameter](https://doc-api.photonengine.com/en/pun/v2/class_photon_1_1_pun_1_1_photon_network.html#a4e0cda79eb8975010a09693e07afc7a6) as well for more info). 
+To get more info about this, I encourage you to check the [PhotonNetwork Documentation](https://doc.photonengine.com/en-us/pun/current/demos-and-tutorials/pun-basics-tutorial/gamemanager-levels/); it's a bit unclear sometimes, but basically you only want your Master Client to load the current Active Scene by calling PhotonNetwork.LoadLevel(NameOfScene), as Photon will take care of loading this scene for all your players (you can check the [PhotonNetwork.AutomaticallySyncScene parameter](https://doc-api.photonengine.com/en/pun/v2/class_photon_1_1_pun_1_1_photon_network.html#a4e0cda79eb8975010a09693e07afc7a6) as well for more info). 
 
 So now, here's the Step-by-step guide on how to create a connected scene for your players to meet:
-1. Create a new Scene (Duh).
+1. _Create a new Scene:_ Duh.
 
 2. _Remove the Main Camera GameObject from the Scene:_ It will be taken over by SetupVR later.
 
-3. _Setup a basic environment:_ Just throw a plane and some cubes in there, it's just to have something to display to the user.
+3. _Setup a basic environment:_ Just throw a plane and some cubes in there, it's just to have something to display.
 
 4. _Right click in the Hierarchy > VRDF > Add SetupVR to Scene:_ This will setup VR for your Local Player. For more info, [check the documentation](https://github.com/Jamy4000/VRDF/wiki/Core-Package#setupvr-and-friends). 
 
@@ -62,29 +64,33 @@ So now, here's the Step-by-step guide on how to create a connected scene for you
 * **VRDFMultiplayerGameManager:** Check if the player is correctly connected on start, and display some stuffs in the console for debug purposes.
 * **VRDFPlayerInstantiater:** Instantiate the players (in DontDestroyOnLoad, Photon requirement) when they are entering the room.
 
-For more info, check the rest of the documentation below !
+For more info, check [the rest of the documentation below](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#in-room) !
 
-6. Setup the parameters in the newly created Game Manager (Lobby Scene and Multiplayer Scene names)
+6. Setup the parameters in the newly created Game Manager (Connection Scene Name)
 
 7. Make sure that the scene you just created is in the Build Settings' scenes list
 
-8. Optional : Add the MoveAround package to your project and add a flying mode or teleporter to let your players move in the environment.
+8. Optional : Add a script that teleport the CameraRig on Awake to a random position on a plane, to avoid that all your players start at the same position. You can as well add the (MoveAround package)[https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension] to let your users move in the scene.
 
 
-**That's it for the Multiplayer Room !** Let's now create the lobby where the connection magic is happening.
+**That's it for the Multiplayer, Connected Room !** Let's now create the Connection Scene where the all the magic is happening.
 
 
 
-## Fourth and Last Part: Lobby Setup
-The lobby is where you check for the user connection with the Photon Service, where you create a new Room for your players to meet (**WARING: A room does NOT correspond to a scene, a room is just an abstract place for the players to connect to, and where you can load whichever scenes you want. [Check the Photon Doc for more info !](https://doc-api.photonengine.com/en/pun/v1/class_room.html))**
+## Fourth and Last Part: Connection Scene Setup
+The Connection Scene is where you're going to check if the user is connected with the Photon Server, where you create a new Room for your players to meet, or where you can join a Lobby and list the current available rooms. 
 
-1. _Create a new Scene:_ Don't forget to add it to your Build Settings' Scene List
+**WARNING: A room does NOT correspond to a scene. A room is just an abstract place for the players to connect to, and where you can load whichever scenes you want. [Check the Photon Doc for more info !](https://doc-api.photonengine.com/en/pun/v1/class_room.html)**
 
-2. _Right click in the Hierarchy > VRDF > Multiplayer > Lobby > Connection Manager:_ This will create a new Connection Manager GameObject, which contains only two scripts: 
+
+1. _Create a new Scene:_ Don't forget to add it to your Build Settings' Scene List !
+
+2. _Right click in the Hierarchy > VRDF > Multiplayer > Connection Scene > Connection Manager:_ This will create a new Connection Manager GameObject, which contains only three scripts: 
 * **the [VRDFConnectionManager](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/VRDFConnectionManager.cs):** This component handles the callbacks from Photon, and make sure that all parameters are present to establish a connection to a room. 
-* **the [RoomListFetcher](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/RoomListFetcher.cs):** Check when the room list is updated by photon, and store a list of available room in a static Dictionary.
+* **the [RoomListFetcher](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/RoomListFetcher.cs):** Check when the room list is updated by Photon, and stores a list of available rooms in a static Dictionary. By default, connect to the Lobby automatically, but you can disable this option with the serialized boolean.
+* **the [PhotonCallbacksDebugger](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/PhotonCallbacksDebugger.cs):** Used to display some messages in the console whenever we fetch a callback from Photon. To disable the debug in the console, remove this script, or uncheck the "Show Console Messages" checkbox in the Inspector.
 
-3. _Setup the VRDFConnectionManager parameters:_ Just fill the MultiplayerSceneName parameter, as well as the maximum amount of player in a room.
+3. _Setup the VRDFConnectionManager parameters:_ Just fill the MultiplayerSceneName parameter.
 
 4. _Create a script to request a connection to a room:_ This script only needs one method, as follow:
 
@@ -92,31 +98,53 @@ The lobby is where you check for the user connection with the Photon Service, wh
 public void CreateOrJoinRoom()
 {
     // "Room Name" is the name of your room, it does NOT need to be the same name as your multiplayer scene. 
-    // It can actually be whatever you, or the user, wants. 
-    new VRDF.Multiplayer.OnConnectionToRoomRequested("Room Name");
+    // It can actually be whatever you, or the user, wants. If the name is already taken by another room,
+    // Photon will callback OnCreateRoomFailed with returnCode 0x7FFF - 1. If everything is alright, OnCreatedRoom will be call.
+    VRDF.Multiplayer.VRDFConnectionManager.ConnectOrCreateRoom("Room Name");
 }
 ```
 
 This method will create a room with the name "Room name" if it doesn't exist yet, or join the room with this exact same name if it does exists. 
 
-**WARNING: This event is only listened to if the current user is connected to a Lobby, meaning that the OnJoinedLobby Callback from Photon was raised !**  If you do use the VRDF Multiplayer extension, a message in your console will be displayed once you've entered the Lobby
+**WARNING: We'll only be able to check if the room name exist if you are connected to a Lobby, meaning that the OnJoinedLobby Callback from Photon has to be raised !**  If you do use the VRDF Multiplayer sample scene and didn't change any parameter, a message in your console will be displayed once you've entered the Lobby.
 
-5. _Call the above method:_ You've got the choice on this one: Create a "Connect" Button and link the OnClick response to the mehtod above, add it to the OnJoinedLobby callback from the MonoBehaviourPunCallbacks, ... Your call :).    
+5. _Call the above method:_ You've got the choice on this one: Create a "Connect" Button and link the OnClick response to the method above, add it to the OnJoinedLobby callback from the MonoBehaviourPunCallbacks, ... This is as you want ! :).    
 
-Aaaaand that's it ! Just enter playmode from your Lobby scene, and enjoy Multiplayer in VR !
+Aaaaand that's it ! Just enter playmode from your ConnectionScene, and enjoy Multiplayer in VR !
 
-I've created a diagram to help you vizualise the worklow of all callbacks and called method, as it may be a bit confusing when you first try to use Photon, hope that helps ! :)
+I've created a diagram to help you visualize the workflow of all callbacks and called method, as it may be a bit confusing when you first try to use Photon, hope that helps ! :)
 
 ![VRDF Multiplayer Connection Workflow](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/MultiplayerPackage/VRDFMultiplayerConnectionWorkflow.png)
 
 
+# Server Connection
+## What is that ?
+The first thing your player will have to do when entering your multiplayer game is to connect to the server. To do so, you can either connect to the (_Photon Cloud servers_)[https://doc.photonengine.com/en-us/server/current/getting-started/onpremises-or-saas], to a (_Self-Hosted, local server_)[https://doc.photonengine.com/en-us/server/current/getting-started/photon-server-in-5min], or to a [_Self-Hosted, public server_](https://doc.photonengine.com/en-us/server/current/getting-started/photon-server-in-5min). I won't go into detail on how to use those, as you can check [the Photon Documentation](https://doc.photonengine.com/en-us/realtime/current/connection-and-authentication) for that.
+
+**Tip:** You can create a "fake" online session by setting the [PhotonNetwork.IsOfflineMode](https://doc.photonengine.com/en-us/pun/v2/gameplay/offlinemode) to true. Photon will then fake the connection and callback the OnConnectedToMaster and OnDisconnect callback.
+
+## How to use 
+In VRDF, a connection to the Photon Cloud Server is automatically made on Awake. The only thing you need to do is setup the AppID in the PhotonServerSettings, as explain above in the [Setup Photon Part](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#first-part-photon-setup).
+
+VRDFConnectionManager will then call PhotonNetwork.ConnectUsingSettings(), which will try to establish a connection with the Photon Server using the parameter provided in the PhotonServerSettings. Once done, you'll be able to create a room, to join one if you know the name, or to enter a lobby to list all available rooms.
+
+## 
+
 
 # Lobby
 ## What is that ?
+The lobby is the place where your player can fetch info on the current available rooms and amount of players online. You can create multiple type of Lobby, depending on your use case. For more info, I would suggest to check [the doc from Photon](https://doc.photonengine.com/en-us/realtime/current/lobby-and-matchmaking/matchmaking-and-lobby#lobbies), it's quite easy to understand.
+
+The lobby isn't a mandatory step to go through: As soon as you are connected to the Servers, you can create a new room by calling (the VRDFConnectionManager.ConnectOrCreateRoom method)[https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#fourth-and-last-part-lobby-setup] or (PhotonNetwork.JoinOrCreateRoom())[https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96].
+
+It's actually recommended by the Photon Documentation to only connect to a Lobby if you want to display a list of available rooms. Keep that in mind !
 
 ## How to use 
+In VRDF, the Lobby isn't joined automatically, as we don't need to do that to create a room.
 
-## How it works  
+When using the VRDF Multiplayer Sample Scenes, you ned to click on the "Join Lobby" button, to then be connected and see the list of available rooms.
+
+If you want to join a basic Lobby, simply call the method PhotonNetwork.JoinLobby().
 
 
 # In Room
