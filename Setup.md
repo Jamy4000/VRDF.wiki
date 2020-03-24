@@ -44,7 +44,7 @@ To use the multiplayer features, please follow [the dedicated Wiki page](https:/
 5. Go to Edit > ProjectSettings > Input and use the Preset button on the top right corner to set the Inputs Keys using the preset included in the Core Package from VRDF
 6. Go to Edit > Player > Project Settings > XR Settings and tick the "Virtual Reality Supported" checkbox
 7. Add the Oculus SDK, OpenVR SDK, and None (for the Simulator)
-8. Remove the MainCamera, it's gonna be created on the next step.
-9. Add SetupVR in your scene (Right click in Scene View > VRDF > Add SetupVR in Scene)
+8. Add SetupVR in your scene (Right click in Scene View > VRDF > Add SetupVR in Scene)
+9. Remove the MainCamera, as there's one under SetupVR.
 10. Set the Start Position of your player by changing the transform of the CameraRig object
 11. You should be good to go !
