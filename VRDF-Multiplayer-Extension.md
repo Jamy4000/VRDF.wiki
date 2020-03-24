@@ -1,4 +1,4 @@
-The VRDF Multiplayer is a extension to help you **create a basic online, multiplayer scene using the Photon Engine services.** 
+The VRDF Multiplayer is a extension to help you **create a basic, online, multiplayer scene using the Photon Engine services.** 
 
 A few features are already implemented (like instantiating the correct controllers for the remote users, or showing there Laser Pointers), but some more features will come in the future once I've got a bit more time to implement them. Have fun !
 
@@ -40,16 +40,15 @@ And everything is now ready for you to create your Multiplayer Environment!
 
 The next parts below are here to help you understand what are the components you require to create a connection with the Server and a Multiplayer Scene in VRDF. You can skip those by simply copying the Assets/VRDF/Multiplayer/Samples folder.
 
-**WARNING : Don't forget to add the scenes in the Sample folder to the list of scenes in the Build Settings and to setup the following parameters: 
-- in the Lobby Scene, set the correct MultiplayerSceneName parameter in the VRDFConnectionManager script,
-- in the MultiplayerScene, set the correct LobbySceneName parameter in the VRDFMultiplayerGameManager script.**
+**WARNING : Don't forget to add the scenes in the Sample folder to the list of scenes in the Build Settings !**
 
 
 
 ## Third Part: Multiplayer Scene Setup
-The Multiplayer Scene will be the one in which all your player are gonna meet. You can of course create multiple connected scenes (for example, a waiting room and a Main Game Scenes), but **you should NEVER load them locally** if the PhotonNetwork.AutomaticallySyncScene boolean is at true (default value).
+The Multiplayer Scene will be the one in which all your player are going to meet. You can of course create multiple connected scenes (for example, a waiting room and a Main Game Scenes), but **you should NEVER load them locally** if the PhotonNetwork.AutomaticallySyncScene boolean is at true (default value), or only do this if you understand exactly how Photon is working.
 
-To get more info about this, I encourage you to check the [PhotonNetwork Documentation](https://doc.photonengine.com/en-us/pun/current/demos-and-tutorials/pun-basics-tutorial/gamemanager-levels/); it's a bit unclear sometimes, but basically you only want your Master Client to load the current Active Scene by calling PhotonNetwork.LoadLevel(NameOfScene), as Photon will take care of loading this scene for all your players (you can check the [PhotonNetwork.AutomaticallySyncScene parameter](https://doc-api.photonengine.com/en/pun/v2/class_photon_1_1_pun_1_1_photon_network.html#a4e0cda79eb8975010a09693e07afc7a6) as well for more info). 
+To get more info about this, I encourage you to check the [PhotonNetwork Documentation](https://doc.photonengine.com/en-us/pun/current/demos-and-tutorials/pun-basics-tutorial/gamemanager-levels/); it's a bit unclear sometimes, but basically you only want your Master Client to load the current Active Scene by calling PhotonNetwork.LoadLevel(NameOfScene). Photon 
+will then take care of loading this scene for all your players (you can check the [PhotonNetwork.AutomaticallySyncScene parameter](https://doc-api.photonengine.com/en/pun/v2/class_photon_1_1_pun_1_1_photon_network.html#a4e0cda79eb8975010a09693e07afc7a6) as well for more info). 
 
 So now, here's the Step-by-step guide on how to create a connected scene for your players to meet:
 1. _Create a new Scene:_ Duh.
@@ -60,25 +59,27 @@ So now, here's the Step-by-step guide on how to create a connected scene for you
 
 4. _Right click in the Hierarchy > VRDF > Add SetupVR to Scene:_ This will setup VR for your Local Player. For more info, [check the documentation](https://github.com/Jamy4000/VRDF/wiki/Core-Package#setupvr-and-friends). 
 
-5. _Right click in the Hierarchy > VRDF > Multiplayer > In Room > Add Game Manager:_ This prefab contains two scripts:
-* **VRDFMultiplayerGameManager:** Check if the player is correctly connected on start, and display some stuffs in the console for debug purposes.
-* **VRDFPlayerInstantiater:** Instantiate the players (in DontDestroyOnLoad, Photon requirement) when they are entering the room.
+5. _Right click in the Hierarchy > VRDF > Multiplayer > In Room > Add Game Manager:_ This prefab contains four scripts:
+* ** the [VRDFMultiplayerGameManager](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/InRoom/VRDFMultiplayerGameManager.cs):** Check if the player is correctly connected on start, and send back the user to the connection scene if not.
+* **the [VRDFPlayerInstantiater](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/InRoom/Player/VRDFPlayerInstantiater.cs):** Instantiate the Local Player Prefab (in DontDestroyOnLoad, Photon requirement) when they are entering the room. **WARNING: This prefab NEEDS to be in a Resources folder. By default, the VRDF Player Prefab is placed under the Assets/VRDF/Multiplayer/Resources/PhotonPrefabs folder, but you can place it anywhere in your project, as long as it's inside a "Resources" folder.**
+* **the [PhotonCallbacksDebugger](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/PhotonCallbacksDebugger.cs):** Used to display some messages in the console whenever we fetch a callback from Photon. To disable the debug in the console, remove this script, or uncheck the "Show Console Messages" checkbox in the Inspector.
+* **the [DisconnectionRecoveryHandler](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Utils/DisconnectionRecoveryHandler.cs)**: Used to reconnect to the room or to the Server if the user is disconnected by anything but your game Logic. If the player was in a room, it will try to reconnect and rejoin. If the disconnection has been longer than the Player Time out variable of your room (PhotonNetwork.CurrentRoom.PlayerTtl), it will send you back to the connection scene.
 
 For more info, check [the rest of the documentation below](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#in-room) !
 
-6. Setup the parameters in the newly created Game Manager (Connection Scene Name)
+6. Check and setup the parameters in the newly created VRDF Multiplayer Game Manager
 
 7. Make sure that the scene you just created is in the Build Settings' scenes list
 
 8. Optional : Add a script that teleport the CameraRig on Awake to a random position on a plane, to avoid that all your players start at the same position. You can as well add the (MoveAround package)[https://github.com/Jamy4000/VRDF/wiki/VRDF-MoveAround-Extension] to let your users move in the scene.
 
 
-**That's it for the Multiplayer, Connected Room !** Let's now create the Connection Scene where the all the magic is happening.
+**That's it for the Multiplayer Scene !** Let's now create the second scene where all the connection magic is happening.
 
 
 
 ## Fourth and Last Part: Connection Scene Setup
-The Connection Scene is where you're going to check if the user is connected with the Photon Server, where you create a new Room for your players to meet, or where you can join a Lobby and list the current available rooms. 
+The Connection Scene is where you are going to check if the user is connected with the Server, where you create a new Room for your players to meet, or where you can join a Lobby and list the current available rooms. 
 
 **WARNING: A room does NOT correspond to a scene. A room is just an abstract place for the players to connect to, and where you can load whichever scenes you want. [Check the Photon Doc for more info !](https://doc-api.photonengine.com/en/pun/v1/class_room.html)**
 
@@ -87,19 +88,21 @@ The Connection Scene is where you're going to check if the user is connected wit
 
 2. _Right click in the Hierarchy > VRDF > Multiplayer > Connection Scene > Connection Manager:_ This will create a new Connection Manager GameObject, which contains only three scripts: 
 * **the [VRDFConnectionManager](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/VRDFConnectionManager.cs):** This component handles the callbacks from Photon, and make sure that all parameters are present to establish a connection to a room. 
+* **the [MultiplayerSceneLoader](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/ConnectionScene/MultiplayerSceneLoader.cs):** Load the Multiplayer Scene given in the parameters. It's, by default, done automatically when the user created a room, but you can disable that using the provided boolean in the editor and then call the "TryToLoadMultiplayerScene()" method yourself whenever the user is ready to be send to the the specified scene. Or simply delete the script, your call cowboy !
 * **the [RoomListFetcher](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/RoomListFetcher.cs):** Check when the room list is updated by Photon, and stores a list of available rooms in a static Dictionary. By default, connect to the Lobby automatically, but you can disable this option with the serialized boolean.
 * **the [PhotonCallbacksDebugger](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Lobby/PhotonCallbacksDebugger.cs):** Used to display some messages in the console whenever we fetch a callback from Photon. To disable the debug in the console, remove this script, or uncheck the "Show Console Messages" checkbox in the Inspector.
+* **the [DisconnectionRecoveryHandler](https://github.com/Jamy4000/VRDF/blob/develop/Assets/VRDF/Multiplayer/Scripts/Utils/DisconnectionRecoveryHandler.cs)**: Used to reconnect to the room or to the Server if the user is disconnected by anything but your game Logic. If the player was in a room, it will try to reconnect and rejoin. If the disconnection has been longer than the Player Time out variable of your room (PhotonNetwork.CurrentRoom.PlayerTtl), it will send you back to the connection scene.
 
-3. _Setup the VRDFConnectionManager parameters:_ Just fill the MultiplayerSceneName parameter.
+3. _Check and Setup the parameters:_ Just check if all the Serialized Field in the Inspector fits your needs. :)
 
-4. _Create a script to request a connection to a room:_ This script only needs one method, as follow:
+4. _Create a script to request a connection to a room:_ This script, strictly speaking, only needs one method, as follow:
 
 ```c#
 public void CreateOrJoinRoom()
 {
     // "Room Name" is the name of your room, it does NOT need to be the same name as your multiplayer scene. 
     // It can actually be whatever you, or the user, wants. If the name is already taken by another room,
-    // Photon will callback OnCreateRoomFailed with returnCode 0x7FFF - 1. If everything is alright, OnCreatedRoom will be call.
+    // Photon will callback OnCreateRoomFailed with returnCode 0x7FFF - 1. If everything is alright, the Photon Callback "OnCreatedRoom" will be raised.
     VRDF.Multiplayer.VRDFConnectionManager.ConnectOrCreateRoom("Room Name");
 }
 ```
