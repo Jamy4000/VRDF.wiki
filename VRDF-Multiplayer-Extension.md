@@ -38,11 +38,11 @@ And that's it for Photon! You may need to redo the step 3 to 6 when you clone yo
 
 And everything is now ready for you to create your Multiplayer Environment! 
 
-The next steps are here to help you understand what you exactly need to create a connection with the Server and a Multiplayer Scene with VRDF. You can skip those by simply copying the Assets/VRDF/Multiplayer/Samples/Scenes folder.
+The next parts below are here to help you understand what are the components you require to create a connection with the Server and a Multiplayer Scene in VRDF. You can skip those by simply copying the Assets/VRDF/Multiplayer/Samples folder.
 
-**WARNING : Don't forget to add the scenes in the Sample folder to the list of scenes in the Build Settings and to setup the following parameters:** 
+**WARNING : Don't forget to add the scenes in the Sample folder to the list of scenes in the Build Settings and to setup the following parameters: 
 - in the Lobby Scene, set the correct MultiplayerSceneName parameter in the VRDFConnectionManager script,
-- in the MultiplayerScene, set the correct LobbySceneName parameter in the VRDFMultiplayerGameManager script.
+- in the MultiplayerScene, set the correct LobbySceneName parameter in the VRDFMultiplayerGameManager script.**
 
 
 
