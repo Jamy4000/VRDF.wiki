@@ -31,7 +31,7 @@ And that's it for Photon! You may need to redo the step 3 to 6 when you clone yo
 
 
 ## Second part: VRDF Setup
-1. [Follow the Basic Steps to setup VRDF in your project](https://github.com/Jamy4000/VRDF/wiki/Setup#basic-setup)
+1. [Follow the Basic Steps to setup VRDF in your project](https://github.com/Jamy4000/VRDF/wiki/Setup#basic-setup). You can stop when you're done with step 7.
 
 2. Import the VRDF_Multiplayer_vX.x.unitypackage from the [Release Page](https://github.com/Jamy4000/VRDF/releases) into your project
 
