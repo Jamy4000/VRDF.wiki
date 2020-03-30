@@ -120,16 +120,18 @@ This method will create a room with the name "Room name" if it doesn't exist yet
 
 Aaaaand that's it ! Just enter playmode from your ConnectionScene, and enjoy Multiplayer in VR !
 
+<!---
 I've created a diagram to help you visualize the workflow of all callbacks and called method, as it may be a bit confusing when you first try to use Photon, hope that helps ! :)
 
 ![VRDF Multiplayer Connection Workflow](https://github.com/Jamy4000/VRDF/blob/develop/Wiki_Resources/MultiplayerPackage/VRDFMultiplayerConnectionWorkflow.png)
+-->
 
 
 # Server Connection
 ## What is that ?
-The first thing your player will have to do when entering your multiplayer game is to connect to the server. To do so, you can either connect to the [_Photon Cloud servers_](https://doc.photonengine.com/en-us/server/current/getting-started/onpremises-or-saas), to a [_Self-Hosted, local server_](https://doc.photonengine.com/en-us/server/current/getting-started/photon-server-in-5min), or to a [_Self-Hosted, public server_](https://doc.photonengine.com/en-us/server/current/getting-started/photon-server-in-5min). I won't go into detail on how to use those, as you can check [the Photon Documentation](https://doc.photonengine.com/en-us/realtime/current/connection-and-authentication) for that.
+The first thing your player will have to do when entering your multiplayer game is connect to the server. To do so, you can either connect to the [_Photon Cloud servers_](https://doc.photonengine.com/en-us/server/current/getting-started/onpremises-or-saas), to a [_Self-Hosted, local server_](https://doc.photonengine.com/en-us/server/current/getting-started/photon-server-in-5min), or to a [_Self-Hosted, public server_](https://doc.photonengine.com/en-us/server/current/getting-started/photon-server-in-5min). I won't go into detail on how to use those, as you can check [the Photon Documentation](https://doc.photonengine.com/en-us/realtime/current/connection-and-authentication) for that.
 
-**Tip:** You can create a "fake" online session by setting the [PhotonNetwork.IsOfflineMode](https://doc.photonengine.com/en-us/pun/v2/gameplay/offlinemode) to true. Photon will then fake the connection and callback the OnConnectedToMaster and OnDisconnect methods.
+**Tip:** You can create a "fake" online session by setting the [PhotonNetwork.IsOfflineMode](https://doc.photonengine.com/en-us/pun/v2/gameplay/offlinemode) to true. Photon will then fake the connection and callback the OnConnectedToMaster method.
 
 ## How to use 
 In VRDF, a connection to the Photon Cloud Server is automatically made on Awake. The only thing you need to do is setup the AppID in the PhotonServerSettings, as explain above in the [Setup Photon Part](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#first-part-photon-setup).
@@ -141,7 +143,7 @@ VRDFConnectionManager will then call PhotonNetwork.ConnectUsingSettings(), which
 ## What is that ?
 The lobby is the place where your player can fetch info on the current available rooms and amount of players online. You can create multiple type of Lobby, depending on your use case. For more info, I would suggest to check [the doc from Photon](https://doc.photonengine.com/en-us/realtime/current/lobby-and-matchmaking/matchmaking-and-lobby#lobbies), it's quite easy to understand.
 
-The lobby isn't a mandatory step to go through: As soon as you are connected to the Servers, you can create a new room by calling (the VRDFConnectionManager.ConnectOrCreateRoom method)[https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#fourth-and-last-part-lobby-setup] or (PhotonNetwork.JoinOrCreateRoom())[https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96].
+**Tip:** The lobby isn't a mandatory step to go through: As soon as you are connected to the Servers, (you can create a new room.)[https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#in-room]
 
 It's actually recommended by the Photon Documentation to **only connect to a Lobby if you want to display more info to the user**, like the available rooms or the amount of users. Keep that in mind !
 
@@ -157,7 +159,12 @@ If you want to join a basic Lobby, simply call the method PhotonNetwork.JoinLobb
 
 # In Room
 ## What is that ?
+The room is an abstract name to say "where your player meets". You can't, for example, communicate with other players (via chat or voice) before you're actually inside a room. 
+
+Most of the time, a game's room is made of multiple scenes (your actual game), that are different from the Lobby scene (even though some games do keep the same scene, like Borderlands 2 main menu for example).
+
 
 ## How to use 
-
-## How it works  
+You can enter a room by calling one of those two methods:
+- (_the VRDFConnectionManager.ConnectOrCreateRoom method:_)[] This is a more advance version of the Photon.JoinOrCreateRoom, working alongside the VRDF Multiplayer framework. 
+- (_the PhotonNetwork.JoinOrCreateRoom method:_)[https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96] The basic Photon method to join a room. It will callback the OnRoomEntered() method, which you can use to load a new scene.
