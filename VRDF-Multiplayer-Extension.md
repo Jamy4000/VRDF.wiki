@@ -166,5 +166,5 @@ Most of the time, a game's room is made of multiple scenes (your actual game), t
 
 ## How to use 
 You can enter a room by calling one of those two methods:
-- (_the VRDFConnectionManager.ConnectOrCreateRoom method:_)[] This is a more advance version of the Photon.JoinOrCreateRoom, working alongside the VRDF Multiplayer framework. 
-- (_the PhotonNetwork.JoinOrCreateRoom method:_)[https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96] The basic Photon method to join a room. It will callback the OnRoomEntered() method, which you can use to load a new scene.
+- _(the VRDFConnectionManager.ConnectOrCreateRoom method:)[https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Multiplayer/Scripts/ConnectionScene/VRDFConnectionManager.cs]_ This is a more advance version of the Photon.JoinOrCreateRoom, working alongside the VRDF Multiplayer framework. 
+- _(the PhotonNetwork.JoinOrCreateRoom method:)[https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96]_ The basic Photon method to join a room. It will callback the OnRoomEntered() method, which you can use to load a new scene.
