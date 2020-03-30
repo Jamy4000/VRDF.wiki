@@ -88,7 +88,7 @@ Core Package Features
 
 <details> 
 <summary> 
-[IN PROGRESS] VRDF Mulitplayer Extension
+VRDF Multiplayer Extension
 </summary>
 
   1. [VRDF Multiplayer Description](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension)
