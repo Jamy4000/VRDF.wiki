@@ -143,7 +143,7 @@ VRDFConnectionManager will then call PhotonNetwork.ConnectUsingSettings(), which
 ## What is that ?
 The lobby is the place where your player can fetch info on the current available rooms and amount of players online. You can create multiple type of Lobby, depending on your use case. For more info, I would suggest to check [the doc from Photon](https://doc.photonengine.com/en-us/realtime/current/lobby-and-matchmaking/matchmaking-and-lobby#lobbies), it's quite easy to understand.
 
-**Tip:** The lobby isn't a mandatory step to go through: As soon as you are connected to the Servers, (you can create a new room.)[https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#in-room]
+**Tip:** The lobby isn't a mandatory step to go through: As soon as you are connected to the Servers, [you can create a new room.](https://github.com/Jamy4000/VRDF/wiki/VRDF-Multiplayer-Extension#in-room)
 
 It's actually recommended by the Photon Documentation to **only connect to a Lobby if you want to display more info to the user**, like the available rooms or the amount of users. Keep that in mind !
 
@@ -166,5 +166,5 @@ Most of the time, a game's room is made of multiple scenes (your actual game), t
 
 ## How to use 
 You can enter a room by calling one of those two methods:
-- _(the VRDFConnectionManager.ConnectOrCreateRoom method:)[https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Multiplayer/Scripts/ConnectionScene/VRDFConnectionManager.cs]_ This is a more advance version of the Photon.JoinOrCreateRoom, working alongside the VRDF Multiplayer framework. 
-- _(the PhotonNetwork.JoinOrCreateRoom method:)[https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96]_ The basic Photon method to join a room. It will callback the OnRoomEntered() method, which you can use to load a new scene.
+- _[the VRDFConnectionManager.ConnectOrCreateRoom method:](https://github.com/Jamy4000/VRDF/blob/master/Assets/VRDF/Multiplayer/Scripts/ConnectionScene/VRDFConnectionManager.cs)_ This is a more advance version of the Photon.JoinOrCreateRoom, working alongside the VRDF Multiplayer framework. 
+- _[the PhotonNetwork.JoinOrCreateRoom method:](https://doc-api.photonengine.com/en/pun/v1/class_photon_network.html#a902344ffd109a23f1a0606599af5eb96)_ The basic Photon method to join a room. It will callback the OnRoomEntered() method, which you can use to load a new scene.
